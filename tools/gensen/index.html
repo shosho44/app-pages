@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>源泉徴収税の計算ツール｜報酬額・手取りから逆算（10.21%）</title>
+<meta name="description" content="フリーランスの報酬にかかる源泉徴収税（10.21%、100万円超は20.42%）を自動計算。報酬額から手取りを出すことも、手取りから請求額を逆算することもできます。消費税の税抜・税込の扱いにも対応。登録不要・無料。">
+<link rel="canonical" href="https://shosho44.github.io/app-pages/tools/gensen/">
+<meta property="og:title" content="源泉徴収税の計算ツール｜報酬額・手取りから逆算">
+<meta property="og:description" content="報酬額から源泉徴収税額と手取りを計算。手取りからの逆算にも対応。登録不要・無料。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../tools.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"源泉徴収税額はどう計算しますか？","acceptedAnswer":{"@type":"Answer","text":"支払金額が100万円以下なら、支払金額×10.21%です。100万円を超える場合は、（支払金額−100万円）×20.42%＋102,100円です。1円未満の端数は切り捨てます。"}},
+{"@type":"Question","name":"源泉徴収は税抜と税込のどちらの金額にかかりますか？","acceptedAnswer":{"@type":"Answer","text":"原則は消費税を含めた金額が対象です。ただし、請求書などで報酬の額と消費税の額が明確に区分されている場合は、消費税を除いた報酬の額だけを対象にして差し支えないとされています。"}},
+{"@type":"Question","name":"源泉徴収された税金は戻ってきますか？","acceptedAnswer":{"@type":"Answer","text":"源泉徴収された税額は、所得税の前払いにあたります。確定申告で1年分の所得税を計算し、前払いした額のほうが多ければ、差額が還付されます。"}}
+]}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site"><a href="/app-pages/sakutto-invoice/">サクッと請求書</a> › <a href="../">無料ツール</a> › 源泉徴収税の計算</header>
+  <h1>源泉徴収税の計算ツール</h1>
+  <p class="lead">原稿料・デザイン料・講演料などの報酬から差し引かれる源泉徴収税額と、実際に振り込まれる金額を計算します。「手取りで10万円ほしい」ときの請求額の逆算もできます。</p>
+
+  <div class="card">
+    <div class="tabs" role="group" aria-label="計算の方向">
+      <button type="button" data-mode="forward" aria-pressed="true">報酬額から計算</button>
+      <button type="button" data-mode="reverse" aria-pressed="false">手取りから逆算</button>
+    </div>
+
+    <div class="field">
+      <label for="amount" id="amountLabel">報酬額</label>
+      <input type="text" id="amount" inputmode="numeric" autocomplete="off" placeholder="100000" value="100000">
+    </div>
+
+    <div class="field" id="kindField">
+      <span class="label">入力した金額は</span>
+      <div class="seg" role="group" aria-label="入力した金額の種類">
+        <button type="button" data-kind="net" aria-pressed="true">税抜</button>
+        <button type="button" data-kind="gross" aria-pressed="false">税込</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="label">消費税</span>
+      <div class="seg" role="group" aria-label="消費税率">
+        <button type="button" data-rate="10" aria-pressed="true">10%</button>
+        <button type="button" data-rate="8" aria-pressed="false">8%（軽減税率）</button>
+        <button type="button" data-rate="0" aria-pressed="false">なし</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="label">源泉徴収の対象にする金額</span>
+      <div class="seg" role="group" aria-label="源泉徴収の対象">
+        <button type="button" data-base="net" aria-pressed="true">税抜の報酬額</button>
+        <button type="button" data-base="gross" aria-pressed="false">税込の金額</button>
+      </div>
+      <div class="hint">請求書で報酬と消費税を分けて書くなら「税抜の報酬額」を選びます。分けずに総額だけを書く場合は「税込の金額」が対象になります。</div>
+    </div>
+
+    <div class="result" aria-live="polite">
+      <dl>
+        <div class="row"><dt>報酬額（税抜）</dt><dd id="rNet">—</dd></div>
+        <div class="row"><dt>消費税</dt><dd id="rTax">—</dd></div>
+        <div class="row"><dt>請求額（税込）</dt><dd id="rGross">—</dd></div>
+        <div class="row minus"><dt>源泉徴収税額</dt><dd id="rWh">—</dd></div>
+        <div class="row big"><dt>差引お支払額（手取り）</dt><dd id="rPay">—</dd></div>
+      </dl>
+      <div class="formula" id="formula"></div>
+      <div class="warn" id="warn" hidden></div>
+    </div>
+  </div>
+
+  <h2>源泉徴収税額の計算式</h2>
+  <div class="card scroll">
+    <table>
+      <thead><tr><th>支払金額（A）</th><th>源泉徴収税額</th></tr></thead>
+      <tbody>
+        <tr><td>100万円以下</td><td>A × 10.21%</td></tr>
+        <tr><td>100万円超</td><td>（A − 100万円）× 20.42% ＋ 102,100円</td></tr>
+      </tbody>
+    </table>
+    <p class="note">1円未満の端数は切り捨てます。10.21%は、所得税10%に復興特別所得税を加えた率です。国税庁の説明では、令和9年分以後は税の名称に防衛特別所得税が加わります。このページは令和8年4月1日現在の計算式で計算しています。</p>
+  </div>
+
+  <h3>計算例</h3>
+  <ul>
+    <li>報酬10万円（税抜）の場合：100,000円 × 10.21% ＝ <b>10,210円</b></li>
+    <li>報酬150万円の場合：（1,500,000円 − 1,000,000円）× 20.42% ＋ 102,100円 ＝ <b>204,200円</b></li>
+  </ul>
+
+  <h2>税抜と税込、どちらに源泉徴収がかかる？</h2>
+  <p>原則は、消費税を含めた金額が源泉徴収の対象です。ただし、請求書などで報酬の額と消費税の額がはっきり分けて書かれている場合は、消費税を除いた報酬の額だけを対象にしてよいとされています。</p>
+  <p>同じ税込11万円の請求でも、書き方で源泉徴収税額が変わります。</p>
+  <div class="card scroll">
+    <table>
+      <thead><tr><th>請求書の書き方</th><th class="num">源泉徴収の対象</th><th class="num">源泉徴収税額</th></tr></thead>
+      <tbody>
+        <tr><td>「報酬 110,000円」とだけ書く</td><td class="num">110,000円</td><td class="num">11,231円</td></tr>
+        <tr><td>「報酬 100,000円、消費税 10,000円」と分けて書く</td><td class="num">100,000円</td><td class="num">10,210円</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>この取り扱いは、インボイス制度が始まった後も変わっていません。適格請求書発行事業者でない方（免税事業者）の請求書でも、報酬と消費税の額が明確に区分されていれば、同じ扱いにできるとされています。</p>
+
+  <h2>源泉徴収の対象になる報酬</h2>
+  <p>源泉徴収が必要かどうかは、報酬の種類で決まっています。フリーランスに関係が深いのは、次のようなものです。</p>
+  <ul>
+    <li>原稿料や講演料など（デザインの報酬、翻訳・通訳の報酬、作曲の報酬、著作権の使用料などを含みます）</li>
+    <li>弁護士、税理士、公認会計士、司法書士などに支払う報酬</li>
+    <li>モデルや外交員などに支払う報酬、映画・演劇・テレビ放送などの出演の報酬</li>
+  </ul>
+  <p>謝金、取材費、車代などの名目でも、実態が原稿料や講演料と同じなら対象になります。旅費や宿泊費も原則として報酬に含まれますが、支払う側がホテルや旅行会社に直接支払った通常必要な範囲の金額は、含めなくてよいとされています。</p>
+  <p>対象になるのは、法律で定められた種類の報酬です。自分の仕事が対象かどうか迷うときは、取引先か税務署に確認してください。</p>
+
+  <h2>よくある質問</h2>
+  <h3>源泉徴収された税金は戻ってきますか？</h3>
+  <p>源泉徴収された税額は、所得税の前払いにあたります。確定申告で1年分の所得税を計算し、前払いした額のほうが多ければ、差額が還付されます。1年間に源泉徴収された額の合計は、申告のときに必要になるので、請求書ごとに控えておくと便利です。</p>
+  <h3>請求書にはどう書けばいいですか？</h3>
+  <p>報酬（税抜）、消費税、合計（税込）を書いたうえで、「源泉徴収税額」をマイナスの行として記載し、最後に「差引ご請求額」を書くのが一般的です。報酬と消費税を分けて書くことで、源泉徴収の対象が税抜の報酬額になります。</p>
+  <h3>源泉徴収するかどうかは、誰が決めますか？</h3>
+  <p>源泉徴収をして税務署に納めるのは、報酬を支払う側です。支払う側の状況や報酬の種類によって、源泉徴収が不要な場合もあります。初めての取引先には、請求書を出す前に「源泉徴収をするか」を確認しておくと、金額の食い違いを防げます。</p>
+
+  <h2>参考にした情報</h2>
+  <ul class="note">
+    <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2795.htm" rel="noopener">国税庁 タックスアンサー No.2795 原稿料や講演料等を支払ったとき</a></li>
+    <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2792.htm" rel="noopener">国税庁 タックスアンサー No.2792 源泉徴収が必要な報酬・料金等とは</a></li>
+    <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6929.htm" rel="noopener">国税庁 タックスアンサー No.6929 消費税等と源泉所得税および復興特別所得税</a></li>
+  </ul>
+  <p class="note">2026年12月時点の情報をもとに作成しています。</p>
+
+  <div id="cta"></div>
+  <footer id="foot"></footer>
+</div>
+<script src="../calc.js"></script>
+<script src="../site.js"></script>
+<script>
+(function () {
+  'use strict';
+  var C = window.TaxCalc;
+  var state = { mode: 'forward', kind: 'net', rate: 10, base: 'net' };
+  var $ = function (id) { return document.getElementById(id); };
+
+  function press(group, attr, value) {
+    document.querySelectorAll('[' + attr + ']').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute(attr) === String(value)));
+    });
+  }
+  function bind(attr, key, cast) {
+    document.querySelectorAll('[' + attr + ']').forEach(function (b) {
+      b.addEventListener('click', function () {
+        state[key] = cast ? cast(b.getAttribute(attr)) : b.getAttribute(attr);
+        press(null, attr, state[key]);
+        render();
+      });
+    });
+  }
+  bind('data-mode', 'mode');
+  bind('data-kind', 'kind');
+  bind('data-rate', 'rate', Number);
+  bind('data-base', 'base');
+  $('amount').addEventListener('input', render);
+
+  function clear(message) {
+    ['rNet', 'rTax', 'rGross', 'rWh', 'rPay'].forEach(function (id) { $(id).textContent = '—'; });
+    $('formula').textContent = message;
+    $('warn').hidden = true;
+  }
+
+  function render() {
+    var reverse = state.mode === 'reverse';
+    $('amountLabel').textContent = reverse ? '受け取りたい金額（手取り）' : '報酬額';
+    $('kindField').hidden = reverse;
+
+    var v = C.parseAmount($('amount').value);
+    if (!(v > 0)) return clear('金額を数字で入力してください。');
+    if (v > 1e11) return clear('金額が大きすぎます。');
+    v = Math.floor(v);
+
+    var onGross = state.base === 'gross';
+    var r;
+    if (reverse) {
+      r = C.fromPayable(v, state.rate, onGross);
+    } else {
+      var net = state.kind === 'gross' ? C.netFromGross(v, state.rate) : v;
+      r = C.fromNet(net, state.rate, onGross);
+    }
+
+    $('rNet').textContent = C.yen(r.net);
+    $('rTax').textContent = C.yen(r.tax);
+    $('rGross').textContent = C.yen(r.gross);
+    $('rWh').textContent = '-' + C.yen(r.withholding);
+    $('rPay').textContent = C.yen(r.payable);
+
+    var a = onGross ? r.gross : r.net;
+    $('formula').textContent = a <= 1000000
+      ? '源泉徴収税額 ＝ ' + C.yen(a) + ' × 10.21% ＝ ' + C.yen(r.withholding) + '（1円未満切り捨て）'
+      : '源泉徴収税額 ＝ （' + C.yen(a) + ' − ¥1,000,000）× 20.42% ＋ ¥102,100 ＝ ' + C.yen(r.withholding) + '（1円未満切り捨て）';
+
+    var warn = $('warn');
+    if (reverse && !r.exact) {
+      warn.hidden = false;
+      warn.textContent = '端数の関係で、手取りがちょうど ' + C.yen(v) + ' になる報酬額はありません。手取りが ' + C.yen(v) + ' 以上になる最小の報酬額を表示しています。';
+    } else {
+      warn.hidden = true;
+    }
+  }
+  render();
+})();
+</script>
+</body>
+</html>

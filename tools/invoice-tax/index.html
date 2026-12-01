@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>インボイスの消費税・端数処理 計算ツール｜10%と8%の混在に対応</title>
+<meta name="description" content="インボイス（適格請求書）の消費税額を、税率ごとに正しく計算する無料ツール。10%と軽減税率8%が混ざった請求書に対応し、端数処理は税率ごとに1回。行ごとに端数処理した場合との差額も確認できます。登録不要。">
+<link rel="canonical" href="https://shosho44.github.io/app-pages/tools/invoice-tax/">
+<meta property="og:title" content="インボイスの消費税・端数処理 計算ツール">
+<meta property="og:description" content="10%と8%が混ざった請求書の消費税を、税率ごとに1回の端数処理で計算。登録不要・無料。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../tools.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"インボイスの消費税の端数処理はどうしますか？","acceptedAnswer":{"@type":"Answer","text":"1つのインボイスにつき、税率ごとに1回だけ端数処理をします。明細の行ごとに消費税を計算して端数処理し、それを合計する方法は、インボイスの消費税額の計算方法としては認められていません。"}},
+{"@type":"Question","name":"端数は切り捨て・四捨五入・切り上げのどれにすべきですか？","acceptedAnswer":{"@type":"Answer","text":"どれを選んでもよいとされています。事業者が任意に決められます。実務では切り捨てが多く使われています。"}}
+]}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site"><a href="/app-pages/sakutto-invoice/">サクッと請求書</a> › <a href="../">無料ツール</a> › インボイスの消費税計算</header>
+  <h1>インボイスの消費税・端数処理 計算ツール</h1>
+  <p class="lead">明細の金額と税率を入れると、インボイス（適格請求書）に書く「税率ごとの対象額」と「消費税額」を計算します。端数処理は、ルールどおり税率ごとに1回だけ行います。</p>
+
+  <div class="card">
+    <div class="field">
+      <span class="label">金額の入力方法</span>
+      <div class="seg" role="group" aria-label="金額の入力方法">
+        <button type="button" data-incl="0" aria-pressed="true">税抜で入力</button>
+        <button type="button" data-incl="1" aria-pressed="false">税込で入力</button>
+      </div>
+    </div>
+    <div class="field">
+      <span class="label">端数処理</span>
+      <div class="seg" role="group" aria-label="端数処理">
+        <button type="button" data-round="floor" aria-pressed="true">切り捨て</button>
+        <button type="button" data-round="round" aria-pressed="false">四捨五入</button>
+        <button type="button" data-round="ceil" aria-pressed="false">切り上げ</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="label">明細（金額と税率）</span>
+      <div class="lines" id="lines"></div>
+      <button type="button" class="btn" id="add">＋ 行を追加</button>
+    </div>
+
+    <div class="result" aria-live="polite">
+      <div class="scroll">
+        <table>
+          <thead><tr><th>税率</th><th class="num">対象額（税抜）</th><th class="num">消費税額</th><th class="num">税込</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <dl>
+        <div class="row big"><dt>合計（税込）</dt><dd id="total">—</dd></div>
+      </dl>
+      <div class="warn" id="diff" hidden></div>
+    </div>
+  </div>
+
+  <h2>端数処理は「税率ごとに1回」</h2>
+  <p>インボイスに書く消費税額は、1つのインボイスにつき、税率ごとに1回だけ端数処理をして求めます。明細の1行ごとに消費税を計算して端数処理し、それを合計する方法は、インボイスの消費税額の計算方法としては認められていません。</p>
+  <p>たとえば、税抜15円の商品が3行ある場合、計算の仕方で消費税額が変わります。</p>
+  <div class="card scroll">
+    <table>
+      <thead><tr><th>計算の仕方</th><th>計算</th><th class="num">消費税額</th></tr></thead>
+      <tbody>
+        <tr><td>税率ごとに合計してから1回（正しい方法）</td><td>45円 × 10% ＝ 4.5円 → 切り捨て</td><td class="num">4円</td></tr>
+        <tr><td>行ごとに端数処理（認められない方法）</td><td>1.5円 → 切り捨てて1円、を3行分</td><td class="num">3円</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>端数を切り捨てるか、四捨五入するか、切り上げるかは、事業者が任意に決められます。</p>
+
+  <h2>インボイスに書く金額</h2>
+  <p>インボイスには、税率ごとに区分して合計した金額（税抜または税込）と適用税率、そして税率ごとに区分した消費税額を書く必要があります。軽減税率（8%）の品目がある場合は、その品目が軽減税率の対象であることがわかるように「※」などの印を付けます。</p>
+  <p>このツールの結果の表が、そのままインボイスに書く「税率ごとの対象額」と「消費税額」にあたります。書き方の全体は「<a href="../seikyusho-kakikata/">請求書の書き方（インボイス対応）</a>」にまとめています。</p>
+
+  <h2>税率についての注意</h2>
+  <p>このツールは、標準税率10%と軽減税率8%で計算します。国税庁は、飲食料品の消費税率を令和9年4月1日から2年間引き下げる改正案について案内しています（法案が成立した場合）。該当する取引がある方は、<a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/zeiritsuhikisage.htm" rel="noopener">国税庁の特設サイト</a>で最新の情報をご確認ください。</p>
+
+  <h2>参考にした情報</h2>
+  <ul class="note">
+    <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6625.htm" rel="noopener">国税庁 タックスアンサー No.6625 適格請求書等の記載事項</a></li>
+    <li><a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/invoice_about.htm" rel="noopener">国税庁 インボイス制度について</a></li>
+  </ul>
+  <p class="note">2026年12月時点の情報をもとに作成しています。</p>
+
+  <div id="cta"></div>
+  <footer id="foot"></footer>
+</div>
+<script src="../calc.js"></script>
+<script src="../site.js"></script>
+<script>
+(function () {
+  'use strict';
+  var C = window.TaxCalc;
+  var state = { inclusive: false, rounding: 'floor' };
+  var $ = function (id) { return document.getElementById(id); };
+  var RATE_LABEL = { 10: '10%', 8: '8%（軽減税率）', 0: '対象外' };
+
+  function addLine(amount, rate) {
+    var n = $('lines').children.length + 1;
+    var div = document.createElement('div');
+    div.className = 'line';
+    div.innerHTML =
+      '<input type="text" inputmode="numeric" autocomplete="off" placeholder="金額" aria-label="金額">' +
+      '<select aria-label="税率"><option value="10">10%</option><option value="8">8%（軽減）</option><option value="0">対象外</option></select>' +
+      '<button type="button" class="del" aria-label="この行を削除">削除</button>';
+    div.querySelector('input').value = amount || '';
+    div.querySelector('select').value = String(rate == null ? 10 : rate);
+    div.querySelector('input').addEventListener('input', render);
+    div.querySelector('select').addEventListener('change', render);
+    div.querySelector('.del').addEventListener('click', function () {
+      if ($('lines').children.length > 1) div.remove();
+      else div.querySelector('input').value = '';
+      render();
+    });
+    $('lines').appendChild(div);
+    return n;
+  }
+
+  function bind(attr, apply) {
+    document.querySelectorAll('[' + attr + ']').forEach(function (b) {
+      b.addEventListener('click', function () {
+        apply(b.getAttribute(attr));
+        document.querySelectorAll('[' + attr + ']').forEach(function (x) {
+          x.setAttribute('aria-pressed', String(x === b));
+        });
+        render();
+      });
+    });
+  }
+  bind('data-incl', function (v) { state.inclusive = v === '1'; });
+  bind('data-round', function (v) { state.rounding = v; });
+  $('add').addEventListener('click', function () { addLine('', 10); render(); });
+
+  function render() {
+    var lines = [];
+    $('lines').querySelectorAll('.line').forEach(function (el) {
+      var v = C.parseAmount(el.querySelector('input').value);
+      if (v > 0 && v <= 1e11) lines.push({ amount: v, rate: Number(el.querySelector('select').value) });
+    });
+    var r = C.invoiceTax(lines, state.inclusive, state.rounding);
+    var body = $('rows');
+    body.textContent = '';
+    if (r.rows.length === 0) {
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td colspan="4" class="note">金額を入力すると、ここに結果が出ます。</td>';
+      body.appendChild(tr);
+    }
+    r.rows.forEach(function (row) {
+      var tr = document.createElement('tr');
+      [RATE_LABEL[row.rate], C.yen(row.net), row.rate === 0 ? '—' : C.yen(row.tax), C.yen(row.gross)].forEach(function (text, i) {
+        var td = document.createElement('td');
+        if (i > 0) td.className = 'num';
+        td.textContent = text;
+        tr.appendChild(td);
+      });
+      body.appendChild(tr);
+    });
+    $('total').textContent = r.rows.length ? C.yen(r.total.gross) : '—';
+
+    var diff = $('diff');
+    if (r.rows.length && r.perLineTax !== r.total.tax) {
+      diff.hidden = false;
+      diff.textContent = '行ごとに端数処理して合計すると、消費税額は ' + C.yen(r.perLineTax) + ' になり、' + C.yen(Math.abs(r.perLineTax - r.total.tax)) +
+        ' の差が出ます。インボイスに書く消費税額は、上の表の ' + C.yen(r.total.tax) + '（税率ごとに1回の端数処理）です。';
+    } else {
+      diff.hidden = true;
+    }
+  }
+
+  addLine('980', 10);
+  addLine('248', 8);
+  addLine('158', 8);
+  render();
+})();
+</script>
+</body>
+</html>
