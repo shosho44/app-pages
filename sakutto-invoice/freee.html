@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>freee 会計との連携 | サクッと請求書</title>
+<meta name="description" content="請求書アプリ「サクッと請求書」と freee 会計の連携方法・使い方・連携の解除方法。作った請求書を、ボタン1つで freee 会計に売上の取引として登録できます。">
+<style>body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;color:#16233A;line-height:1.8;max-width:720px;margin:0 auto;padding:32px 20px 64px}h1{font-size:24px}h2{font-size:18px;margin-top:36px;border-left:4px solid #1D4E89;padding-left:10px}h3{font-size:16px;margin-top:24px}a{color:#1D4E89}small,.note{color:#6B7686}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid #D6DDE6;padding:8px 10px;text-align:left;vertical-align:top}th{background:#F1F5FA;white-space:nowrap}ol li,ul li{margin-bottom:6px}img{max-width:100%;border-radius:8px}</style></head><body>
+<p><a href="./">サクッと請求書</a> › freee 会計との連携</p>
+<h1>freee 会計との連携</h1>
+<img src="freee/freee-image-1.png" alt="請求書を作ったら、ボタン1つで freee 会計へ" width="1200" height="630">
+<p>「サクッと請求書」で作った請求書を、ボタン1つで freee 会計に<b>売上の取引（収入・未決済）</b>として登録できます。会計ソフトへの打ち直しが不要になります。</p>
+
+<h2>連携に必要なもの</h2>
+<ul>
+<li>iPhone 版「サクッと請求書」の <b>Pro プラン</b>（月額または買い切り）</li>
+<li>freee 会計のアカウントと事業所</li>
+<li>その事業所で、取引を登録できる権限（管理者など）</li>
+</ul>
+
+<h2>連携のしかた</h2>
+<ol>
+<li>アプリの右上の「設定」を開きます。</li>
+<li>「freee 会計と連携（Pro）」の「<b>freee と連携する</b>」を押します。</li>
+<li>freee のログイン画面が開くので、ログインします。</li>
+<li>連携する事業所を選び、アクセスを許可します。</li>
+<li>アプリに戻り、「<b>✓ 連携中: 事業所名</b>」と表示されれば完了です。</li>
+</ol>
+
+<h2>使い方（請求書を freee に登録する）</h2>
+<ol>
+<li>アプリで請求書を作ります。</li>
+<li>請求書の画面で「その他」→「<b>freee に登録</b>」を押します。</li>
+<li>「freee に登録しました」と表示されたら完了です。請求書の画面に「freee に登録済み」と表示されます。</li>
+<li>入金があったら、freee 会計で銀行の明細と突き合わせて、取引を決済（消し込み）してください。</li>
+</ol>
+
+<h3>freee に登録される内容</h3>
+<table>
+<tr><th>収支区分</th><td>収入（未決済）</td></tr>
+<tr><th>発生日</th><td>請求書の発行日</td></tr>
+<tr><th>支払期日</th><td>請求書の支払期限（入れた場合）</td></tr>
+<tr><th>取引先</th><td>請求書の宛先。freee に同じ名前の取引先がなければ、新しく作ります</td></tr>
+<tr><th>管理番号</th><td>請求書番号</td></tr>
+<tr><th>勘定科目</th><td>売上高</td></tr>
+<tr><th>税区分・金額</th><td>税率ごとに明細を分けて登録します（課税売上10%・課税売上8%（軽）・対象外）。金額は税込、消費税額は請求書と同じ額です</td></tr>
+<tr><th>備考</th><td>請求書番号と件名</td></tr>
+</table>
+<p class="note">源泉徴収税は登録しません。源泉徴収がある場合は、入金を記録するときに freee 会計で入力してください。</p>
+
+<h2>連携の解除のしかた</h2>
+<h3>アプリ側</h3>
+<ol>
+<li>アプリの「設定」を開きます。</li>
+<li>「freee 会計と連携（Pro）」の「<b>連携を解除する</b>」を押し、確認で「解除する」を押します。</li>
+</ol>
+<p>端末に保存していた freee のログイン情報（トークン）が削除されます。freee に登録済みの取引は、freee にそのまま残ります。</p>
+<h3>freee 側</h3>
+<p>freee 側でもアクセスの許可を取り消したい場合は、freee の連携アプリの管理画面から「サクッと請求書」の連携を解除してください。</p>
+
+<h2>よくある質問</h2>
+<p><b>同じ請求書を2回登録してしまったら？</b><br>登録済みの請求書でもう一度「freee に登録」を押すと、二重になることを確認する画面が出ます。2回登録してしまった場合は、freee 会計で片方の取引を削除してください。</p>
+<p><b>登録したあとに請求書を直したら？</b><br>アプリで直した内容は、freee には自動では反映されません。freee 会計の取引を直すか、freee の取引を削除してから、もう一度「freee に登録」を押してください。</p>
+<p><b>「権限が足りません」と出る</b><br>連携した freee のユーザーに、取引を登録する権限がありません。事業所の管理者のアカウントで連携し直してください。</p>
+<p><b>「税区分が見つかりませんでした」と出る</b><br>freee の事業所で、該当する税区分（課税売上10% など）が使えない設定になっています。freee 会計の税区分の設定をご確認ください。</p>
+<p><b>「連携の期限が切れました」と出る</b><br>しばらく使わなかった場合などに、freee のログインの有効期限が切れることがあります。設定から、もう一度連携してください。</p>
+
+<h2>データの取り扱い</h2>
+<p>請求書の内容は、「freee に登録」を押したものだけを、iPhone から freee の API へ直接送ります。ログインの確認のために運営者のサーバーを経由しますが、請求書の内容は通らず、ログイン情報も含めて何も保存しません。詳しくは<a href="privacy.html">プライバシーポリシー</a>をご覧ください。</p>
+
+<h2>お問い合わせ</h2>
+<p>app.dev.shosho44@gmail.com までご連絡ください。</p>
+<p><small>freee は freee株式会社の商標です。本アプリは freee株式会社が提供するものではありません。</small></p>
+</body></html>
