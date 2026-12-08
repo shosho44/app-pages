@@ -113,5 +113,59 @@
     return { rows: rows, total: total };
   }
 
-  return { ratioOf: ratioOf, anbun: anbun, parseAmount: parseAmount, yen: yen, withholding: withholding, fromNet: fromNet, netFromGross: netFromGross, fromPayable: fromPayable, invoiceTax: invoiceTax };
+  /** 定額法の償却率（耐用年数省令 別表第八。2〜100年の全行が「1÷年数を小数第3位に切り上げ」と一致することを確認済み） */
+  function straightRate(life) {
+    if (!(life >= 2 && life <= 100) || life !== Math.floor(life)) return NaN;
+    return Math.ceil(1000 / life) / 1000;
+  }
+
+  /** 少額減価償却資産の特例の上限（未満）。2026年4月1日以後の取得は40万円、それより前は30万円 */
+  function specialLimit(year, month) {
+    return year > 2026 || (year === 2026 && month >= 4) ? 400000 : 300000;
+  }
+
+  /**
+   * 取得価額から、選べる経費の入れ方を返す。
+   * full: その年に全額／lump: 一括償却（3年均等）／special: 少額減価償却資産の特例（青色のみ）／normal: 通常の減価償却
+   */
+  function assetOptions(cost, year, month, blue) {
+    var limit = specialLimit(year, month);
+    if (!(cost > 0)) return { limit: limit, options: [] };
+    if (cost < 100000) return { limit: limit, options: ['full'] };
+    var options = [];
+    if (blue && cost < limit) options.push('special');
+    if (cost < 200000) options.push('lump');
+    options.push('normal');
+    return { limit: limit, options: options };
+  }
+
+  /**
+   * 定額法の償却の表。使い始めた年は月割り（使い始めた月から12月まで）。最後は1円を残す。
+   * 各年の償却費は1円未満切り捨て。ratio は仕事で使う割合(%)で、経費は償却費×割合（1円未満切り捨て）
+   */
+  function depreciation(cost, life, year, month, ratio) {
+    var rate = straightRate(life);
+    if (!(cost > 1) || !(rate > 0) || !(month >= 1 && month <= 12)) return [];
+    var full = Math.floor(cost * rate);
+    var book = cost, rows = [], y = year;
+    while (book > 1 && rows.length < 120) {
+      var months = rows.length === 0 ? 13 - month : 12;
+      var amount = Math.min(Math.floor((full * months) / 12), book - 1);
+      if (amount <= 0) break;
+      book -= amount;
+      rows.push({ year: y, months: months, amount: amount, expense: Math.floor((amount * ratio) / 100), book: book });
+      y += 1;
+    }
+    return rows;
+  }
+
+  /** 一括償却（3年均等）。端数は最後の年に寄せる */
+  function lumpSum(cost, year, ratio) {
+    var third = Math.floor(cost / 3);
+    return [third, third, cost - third * 2].map(function (amount, i) {
+      return { year: year + i, months: 12, amount: amount, expense: Math.floor((amount * ratio) / 100), book: cost - third * Math.min(i + 1, 2) - (i === 2 ? cost - third * 2 : 0) };
+    });
+  }
+
+  return { straightRate: straightRate, specialLimit: specialLimit, assetOptions: assetOptions, depreciation: depreciation, lumpSum: lumpSum, ratioOf: ratioOf, anbun: anbun, parseAmount: parseAmount, yen: yen, withholding: withholding, fromNet: fromNet, netFromGross: netFromGross, fromPayable: fromPayable, invoiceTax: invoiceTax };
 });

@@ -72,3 +72,44 @@ test('家事按分: 月額×12か月に割合を掛け、仕事の分は1円未�
   assert.equal(r.total.annual, 960000 + 96000 + 72000 + 39996);
   assert.equal(r.total.business + r.total.personal, r.total.annual);
 });
+
+test('減価償却: 定額法の償却率（耐用年数省令 別表第八）', () => {
+  const want = { 2: 0.5, 3: 0.334, 4: 0.25, 5: 0.2, 6: 0.167, 7: 0.143, 8: 0.125, 9: 0.112, 10: 0.1, 15: 0.067, 20: 0.05, 22: 0.046 };
+  for (const [life, rate] of Object.entries(want)) assert.equal(C.straightRate(Number(life)), rate);
+  assert.ok(Number.isNaN(C.straightRate(1)));
+  assert.ok(Number.isNaN(C.straightRate(4.5)));
+});
+test('減価償却: 国税庁 No.2106 の例（100万円・10年 → 9年目まで10万円、10年目は 99,999円で1円残す）', () => {
+  const rows = C.depreciation(1000000, 10, 2026, 1, 100);
+  assert.equal(rows.length, 10);
+  assert.deepEqual(rows.slice(0, 9).map((r) => r.amount), Array(9).fill(100000));
+  assert.equal(rows[9].amount, 99999);
+  assert.equal(rows[9].book, 1);
+});
+test('減価償却: 年の途中からは月割り。足りない分は次の年に回り、合計は取得価額−1円', () => {
+  // パソコン 45万円・4年・7月から（6か月）・仕事で80%
+  const rows = C.depreciation(450000, 4, 2026, 7, 80);
+  assert.deepEqual(rows.map((r) => r.amount), [56250, 112500, 112500, 112500, 56249]);
+  assert.deepEqual(rows.map((r) => r.months), [6, 12, 12, 12, 12]);
+  assert.equal(rows[0].expense, 45000);
+  assert.equal(rows.reduce((a, r) => a + r.amount, 0), 449999);
+  assert.deepEqual(C.depreciation(0, 4, 2026, 1, 100), []);
+});
+test('減価償却: 少額の特例は 2026年4月から40万円未満、それより前は30万円未満。青色だけ', () => {
+  assert.equal(C.specialLimit(2026, 3), 300000);
+  assert.equal(C.specialLimit(2026, 4), 400000);
+  assert.deepEqual(C.assetOptions(99999, 2026, 5, false).options, ['full']);
+  assert.deepEqual(C.assetOptions(100000, 2026, 5, false).options, ['lump', 'normal']);
+  assert.deepEqual(C.assetOptions(150000, 2026, 5, true).options, ['special', 'lump', 'normal']);
+  assert.deepEqual(C.assetOptions(350000, 2026, 5, true).options, ['special', 'normal']);
+  assert.deepEqual(C.assetOptions(350000, 2026, 3, true).options, ['normal']);
+  assert.deepEqual(C.assetOptions(350000, 2026, 5, false).options, ['normal']);
+  assert.deepEqual(C.assetOptions(400000, 2026, 5, true).options, ['normal']);
+});
+test('減価償却: 一括償却は3年で3分の1ずつ。端数は最後の年', () => {
+  const rows = C.lumpSum(150000, 2026, 50);
+  assert.deepEqual(rows.map((r) => r.amount), [50000, 50000, 50000]);
+  assert.deepEqual(C.lumpSum(100000, 2026, 100).map((r) => r.amount), [33333, 33333, 33334]);
+  assert.deepEqual(rows.map((r) => r.book), [100000, 50000, 0]);
+  assert.equal(rows[0].expense, 25000);
+});

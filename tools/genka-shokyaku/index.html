@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>減価償却の計算ツール｜パソコン・車は一括で経費にできる？（40万円特例に対応）</title>
+<meta name="description" content="個人事業主・副業の方向け。パソコンや車を買ったとき、その年に全額を経費にできるか、何年かに分けるかを判定し、年ごとの経費の表を作ります。2026年4月からの少額減価償却資産の特例（40万円未満）、一括償却、月割り、仕事で使う割合に対応。登録不要・無料。">
+<link rel="canonical" href="https://shosho44.github.io/app-pages/tools/genka-shokyaku/">
+<meta property="og:title" content="減価償却の計算ツール｜パソコン・車は一括で経費にできる？">
+<meta property="og:description" content="買った金額と時期から、全額を経費にできるかを判定し、年ごとの経費の表を作ります。40万円特例に対応。登録不要・無料。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../tools.css">
+<style>
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: end; }
+select { font: inherit; font-size: 17px; font-weight: 700; width: 100%; padding: 12px 10px; border-radius: 12px; border: 1.5px solid var(--line); background: #FBFCFD; color: var(--ink); }
+select:focus { outline: 3px solid #9DBBE0; outline-offset: 1px; }
+.opt { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin: 10px 0; }
+.opt b { display: block; font-size: 15px; }
+.opt span { display: block; font-size: 13px; color: var(--sub); line-height: 1.7; }
+.opt .yen { color: var(--primary); font-weight: 800; font-size: 20px; font-variant-numeric: tabular-nums; }
+.sched { min-width: 420px; }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"パソコンはいくらまで、買った年に全額を経費にできますか？","acceptedAnswer":{"@type":"Answer","text":"取得価額が10万円未満なら、使い始めた年に全額を必要経費にします。青色申告をしている方は、少額減価償却資産の特例で、2026年4月1日以後に取得した40万円未満（2026年3月31日までの取得は30万円未満）のものを、年間の合計300万円まで、使い始めた年に全額必要経費にできます。"}},
+{"@type":"Question","name":"定額法の減価償却費はどう計算しますか？","acceptedAnswer":{"@type":"Answer","text":"取得価額 × 定額法の償却率 が1年分の償却費です。年の途中で使い始めた場合は、12で割って、その年に使った月数を掛けます。最後の年は1円を残します。"}},
+{"@type":"Question","name":"10万円以上20万円未満のものは、どう扱えますか？","acceptedAnswer":{"@type":"Answer","text":"通常の減価償却のほかに、取得価額の3分の1ずつを3年間で必要経費にする方法（一括償却資産）を選べます。青色申告をしている方は、少額減価償却資産の特例も選べます。"}}
+]}
+</script>
+</head>
+<body data-app="chobo">
+<div class="wrap">
+  <header class="site"><a href="/app-pages/sakutto-chobo/">サクッと帳簿</a> › <a href="../">無料ツール</a> › 減価償却の計算</header>
+  <h1>減価償却の計算ツール</h1>
+  <p class="lead">パソコンや車など、仕事で長く使うものを買ったとき、「その年に全額を経費にできるか」「何年に分けて、毎年いくら経費になるか」を計算します。2026年4月から40万円未満に広がった特例にも対応しています。入力した数字はどこにも送信されません。</p>
+
+  <div class="card">
+    <div class="field">
+      <label for="cost">買った金額（取得価額・円）</label>
+      <input type="text" id="cost" inputmode="numeric" autocomplete="off" value="250000">
+      <div class="hint">送料や設置の費用も含めます。消費税は、免税事業者と税込経理の方は税込、税抜経理の方は税抜の金額を入れます。</div>
+    </div>
+
+    <div class="field">
+      <span class="label">買って使い始めた年月</span>
+      <div class="two">
+        <select id="year" aria-label="使い始めた年"></select>
+        <select id="month" aria-label="使い始めた月"></select>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="label">確定申告の種類</span>
+      <div class="seg" role="group" aria-label="確定申告の種類">
+        <button type="button" data-blue="1" aria-pressed="true">青色申告</button>
+        <button type="button" data-blue="0" aria-pressed="false">白色申告</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="asset">買ったもの（耐用年数）</label>
+      <select id="asset">
+        <option value="4">パソコン（4年）</option>
+        <option value="5">カメラ（5年）</option>
+        <option value="5">コピー機・複合機（5年）</option>
+        <option value="6">エアコン・暖房機器（6年）</option>
+        <option value="6">自動車・新車（6年）</option>
+        <option value="4">軽自動車・新車（4年）</option>
+        <option value="3">バイク・新車（3年）</option>
+        <option value="2">自転車（2年）</option>
+        <option value="15">事務机・いす（主に金属製・15年）</option>
+        <option value="8">事務机・いす（その他・8年）</option>
+        <option value="0">耐用年数を自分で入力する</option>
+      </select>
+    </div>
+    <div class="field" id="lifeField" hidden>
+      <label for="life">耐用年数（年）</label>
+      <input type="text" id="life" inputmode="numeric" autocomplete="off" value="5">
+      <div class="hint">2〜100の整数。中古で買ったものは、新品より短い年数になります（このツールでは自動計算しません）。</div>
+    </div>
+
+    <div class="field">
+      <label for="ratio">仕事で使う割合（%）</label>
+      <input type="text" id="ratio" inputmode="numeric" autocomplete="off" value="100">
+      <div class="hint">プライベートでも使うものは、仕事の分だけが経費になります。割合の出し方は<a href="../kaji-anbun/">家事按分の計算ツール</a>で。</div>
+    </div>
+
+    <div class="result" aria-live="polite">
+      <div class="formula" id="verdict"></div>
+      <div id="options"></div>
+      <div class="warn" id="warn" hidden></div>
+    </div>
+  </div>
+
+  <h2 id="schedTitle">年ごとの経費（通常の減価償却）</h2>
+  <div class="card scroll">
+    <table class="sched">
+      <thead><tr><th>年</th><th class="num">償却費</th><th class="num">経費にする額</th><th class="num">年末の残り</th></tr></thead>
+      <tbody id="sched"></tbody>
+    </table>
+    <p class="note" id="schedNote"></p>
+  </div>
+
+  <h2>金額ごとの扱い</h2>
+  <div class="card scroll">
+    <table>
+      <thead><tr><th>取得価額</th><th>経費の入れ方</th></tr></thead>
+      <tbody>
+        <tr><td>10万円未満</td><td>使い始めた年に、全額を必要経費にする</td></tr>
+        <tr><td>10万円以上 20万円未満</td><td>通常の減価償却のほか、3年間で3分の1ずつ必要経費にする方法（一括償却資産）を選べる</td></tr>
+        <tr><td>10万円以上 40万円未満<br><span class="note">（2026年3月31日までの取得は30万円未満）</span></td><td>青色申告の方は、使い始めた年に全額を必要経費にできる（少額減価償却資産の特例。年間の合計300万円まで）</td></tr>
+        <tr><td>上のどれにも当たらない</td><td>耐用年数にわたって、毎年少しずつ必要経費にする（減価償却）</td></tr>
+      </tbody>
+    </table>
+    <p class="note">少額減価償却資産の特例は、「一定の要件を満たす青色申告者」が、令和11年（2029年）3月31日までに取得したものが対象です。使える期間が1年未満のものは、金額にかかわらず全額をその年の必要経費にします。貸付けに使うものには、別の決まりがあります。</p>
+  </div>
+
+  <h2>定額法の計算式</h2>
+  <p>個人の場合、届出をしていなければ、通常は定額法で計算します。</p>
+  <div class="card">
+    <p><b>1年分の償却費 ＝ 取得価額 × 定額法の償却率</b></p>
+    <p class="note">年の途中で使い始めた年は、1年分を12で割り、その年に使った月数を掛けます。最後の年は、帳簿に1円を残します。償却率は耐用年数ごとに決まっていて、4年なら0.250、5年なら0.200、6年なら0.167です。</p>
+  </div>
+  <h3>計算例</h3>
+  <ul>
+    <li>パソコン 45万円を7月から使用（耐用年数4年）：450,000円 × 0.250 ＝ 年112,500円。最初の年は6か月分で <b>56,250円</b></li>
+    <li>国税庁の例：100万円・耐用年数10年 → 1〜9年目は毎年10万円、10年目は <b>99,999円</b>（1円を残す）</li>
+  </ul>
+
+  <h2>よくある質問</h2>
+  <h3>判定は税込と税抜のどちらの金額でしますか？</h3>
+  <p>経理の方式によります。税込経理なら消費税を含んだ金額、税抜経理なら含まない金額で判定します。免税事業者は税込経理になります。</p>
+  <h3>特例を使って全額を経費にするのと、分けるのは、どちらが得ですか？</h3>
+  <p>経費にできる合計は同じで、変わるのは時期です。今年の利益が大きいなら全額を今年の経費にしたほうが今年の税金は減り、今年の利益が小さいなら、分けて翌年以降の経費に回す考え方もあります。どちらがよいかは所得の見込みで変わるので、迷うときは税理士に相談してください。</p>
+  <h3>中古で買った場合は？</h3>
+  <p>中古のものは、新品より短い耐用年数を使います。年数の出し方に決まりがあるので、国税庁の案内を確認したうえで、「耐用年数を自分で入力する」を選んでください。</p>
+  <h3>毎年の帳簿にはどう付けますか？</h3>
+  <p>上の表の「経費にする額」を、毎年12月末に「減価償却費」として記録します。青色申告決算書・収支内訳書にも、資産ごとに書く欄があります。</p>
+
+  <h2>参考にした情報</h2>
+  <ul class="note">
+    <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm" rel="noopener">国税庁 タックスアンサー No.2100 減価償却のあらまし</a>（令和8年4月1日現在法令等）</li>
+    <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2106.htm" rel="noopener">国税庁 タックスアンサー No.2106 定額法と定率法による減価償却</a>（令和8年4月1日現在法令等）</li>
+    <li><a href="https://laws.e-gov.go.jp/law/340M50000040015" rel="noopener">減価償却資産の耐用年数等に関する省令</a>（耐用年数は別表第一、償却率は別表第八）</li>
+  </ul>
+  <p class="note">2026年12月時点の情報をもとに作成しています。耐用年数は代表的なものだけを載せています。構造や用途で年数が変わるものがあります。</p>
+
+  <div id="cta"></div>
+  <footer id="foot"></footer>
+</div>
+<script src="../calc.js"></script>
+<script src="../site.js"></script>
+<script>
+(function () {
+  'use strict';
+  var C = window.TaxCalc;
+  var $ = function (id) { return document.getElementById(id); };
+  var blue = true;
+  var NAMES = {
+    full: ['使い始めた年に、全額を経費にする', '10万円未満なので、分ける必要はありません。'],
+    special: ['使い始めた年に、全額を経費にできる（少額減価償却資産の特例）', '青色申告の方が使えます。この特例を使う資産の合計は、年間300万円までです。'],
+    lump: ['3年間で、3分の1ずつ経費にする（一括償却資産）', '10万円以上20万円未満のものに使えます。使い始めた月に関係なく、毎年同じ額です。'],
+    normal: ['耐用年数にわたって、毎年少しずつ経費にする（通常の減価償却）', '下の表のとおりです。'],
+  };
+
+  var now = new Date();
+  for (var y = now.getFullYear() + 1; y >= now.getFullYear() - 6; y--) {
+    var o = document.createElement('option'); o.value = String(y); o.textContent = y + '年'; $('year').appendChild(o);
+  }
+  for (var m = 1; m <= 12; m++) {
+    var p = document.createElement('option'); p.value = String(m); p.textContent = m + '月'; $('month').appendChild(p);
+  }
+  $('year').value = String(now.getFullYear());
+  $('month').value = String(now.getMonth() + 1);
+
+  document.querySelectorAll('[data-blue]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      blue = b.getAttribute('data-blue') === '1';
+      document.querySelectorAll('[data-blue]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      render();
+    });
+  });
+  ['cost', 'life', 'ratio'].forEach(function (id) { $(id).addEventListener('input', render); });
+  ['year', 'month', 'asset'].forEach(function (id) { $(id).addEventListener('change', render); });
+
+  function add(parent, tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    parent.appendChild(e);
+    return e;
+  }
+  function table(rows, note) {
+    var body = $('sched');
+    body.textContent = '';
+    rows.forEach(function (r) {
+      var tr = add(body, 'tr');
+      add(tr, 'td', '', r.year + '年' + (r.months < 12 ? '（' + r.months + 'か月）' : ''));
+      add(tr, 'td', 'num', C.yen(r.amount));
+      add(tr, 'td', 'num', C.yen(r.expense));
+      add(tr, 'td', 'num', C.yen(r.book));
+    });
+    $('schedNote').textContent = note;
+  }
+
+  function render() {
+    var custom = $('asset').value === '0';
+    $('lifeField').hidden = !custom;
+    var cost = Math.floor(C.parseAmount($('cost').value));
+    var life = custom ? C.parseAmount($('life').value) : Number($('asset').value);
+    var ratio = C.parseAmount($('ratio').value);
+    var year = Number($('year').value), month = Number($('month').value);
+    var box = $('options'), warn = $('warn');
+    box.textContent = '';
+    warn.hidden = true;
+
+    var problem = !(cost > 0) ? '買った金額を数字で入力してください。'
+      : cost > 1e11 ? '金額が大きすぎます。'
+      : !(ratio >= 0 && ratio <= 100) ? '仕事で使う割合を 0〜100 の数字で入力してください。'
+      : Number.isNaN(C.straightRate(life)) ? '耐用年数を 2〜100 の整数で入力してください。' : '';
+    if (problem) {
+      $('verdict').textContent = problem;
+      $('schedTitle').textContent = '年ごとの経費';
+      return table([], '');
+    }
+    ratio = Math.round(ratio);
+
+    var a = C.assetOptions(cost, year, month, blue);
+    var first = a.options[0];
+    $('verdict').textContent = first === 'full' || first === 'special'
+      ? '使い始めた年に、全額を経費にできます。'
+      : first === 'lump' ? '全額をその年の経費にはできません。3年に分けるか、耐用年数で分けます。'
+      : '全額をその年の経費にはできません。耐用年数（' + life + '年）で分けて経費にします。';
+
+    var normal = C.depreciation(cost, life, year, month, ratio);
+    var lump = C.lumpSum(cost, year, ratio);
+    a.options.forEach(function (k) {
+      var d = add(box, 'div', 'opt');
+      add(d, 'b', '', NAMES[k][0]);
+      var amount = k === 'normal' ? normal[0].expense : k === 'lump' ? lump[0].expense : Math.floor((cost * ratio) / 100);
+      add(d, 'span', 'yen', year + '年の経費 ' + C.yen(amount));
+      add(d, 'span', '', NAMES[k][1]);
+    });
+
+    var notes = [];
+    if (!blue && cost >= 100000 && cost < a.limit) notes.push('青色申告なら、少額減価償却資産の特例で、使い始めた年に全額を経費にできる金額です。');
+    if (blue && cost >= 300000 && cost < 400000 && a.limit === 300000) notes.push('2026年3月までに取得したものは、特例の対象が30万円未満です。2026年4月以後の取得なら、40万円未満まで対象になります。');
+    if (cost >= a.limit && cost < a.limit + 50000 && blue) notes.push('特例の対象は ' + C.yen(a.limit) + ' 未満です。この金額は対象になりません。');
+    if (notes.length) { warn.hidden = false; warn.textContent = notes.join(' '); }
+
+    // 表は、通常の償却が選べるときはそれを、全額のときは1行だけを出す
+    if (first === 'full') {
+      $('schedTitle').textContent = '年ごとの経費';
+      table([{ year: year, months: 12, amount: cost, expense: Math.floor((cost * ratio) / 100), book: 0 }], '使い始めた年に全額を経費にするので、翌年以降の経費はありません。');
+    } else {
+      $('schedTitle').textContent = '年ごとの経費（通常の減価償却・耐用年数' + life + '年）';
+      table(normal, '定額法（償却率 ' + C.straightRate(life).toFixed(3) + '）。' + (ratio < 100 ? '経費にする額は、償却費 × ' + ratio + '%。' : '') + '各年の金額は1円未満を切り捨てています。申告のソフトによっては、端数の扱いで1円ずれることがあります。');
+    }
+  }
+  render();
+})();
+</script>
+</body>
+</html>

@@ -128,6 +128,39 @@ await eq('tBiz', '¥359,040');
 await shot('tools-kaji-anbun');
 step('家事按分: 金額の変更・費用の追加と削除・走行距離');
 
+// 減価償却
+await page.goto(`${base}/tools/genka-shokyaku/`);
+await page.locator('#year').selectOption('2026');
+await page.locator('#month').selectOption('5');
+if (!(await text('verdict')).includes('全額を経費にできます')) throw new Error('25万円・青色・2026年5月は特例で全額');
+if ((await page.locator('.opt').count()) !== 2) throw new Error('特例と通常の2つが出るはず');
+await page.getByRole('button', { name: '白色申告' }).click();
+if (!(await text('options')).includes('¥41,666')) throw new Error('白色: 25万円×0.250×8か月/12 = 41,666円');
+if (!(await text('warn')).includes('青色申告なら')) throw new Error('青色なら全額にできる案内が出ない');
+step('減価償却: 25万円のパソコン。青色は特例で全額、白色は月割りで 41,666円');
+await page.getByRole('button', { name: '青色申告' }).click();
+await page.locator('#cost').fill('350,000');
+if ((await page.locator('.opt').count()) !== 2) throw new Error('2026年5月の35万円は特例の対象');
+await page.locator('#month').selectOption('3');
+if ((await page.locator('.opt').count()) !== 1) throw new Error('2026年3月の35万円は特例の対象外');
+if (!(await text('warn')).includes('30万円未満')) throw new Error('取得時期の案内が出ない');
+step('減価償却: 35万円は、2026年4月以後だけ特例の対象');
+await page.locator('#cost').fill('450000');
+await page.locator('#month').selectOption('7');
+await page.locator('#ratio').fill('80');
+if ((await page.locator('#sched tr').count()) !== 5) throw new Error('45万円・4年・7月からは5年にまたがる');
+if (!(await page.locator('#sched tr').first().innerText()).includes('¥45,000')) throw new Error('最初の年の経費は 56,250円 × 80% = 45,000円');
+if (!(await page.locator('#sched tr').last().innerText()).includes('¥1')) throw new Error('最後に1円を残す');
+await page.locator('#asset').selectOption({ label: '耐用年数を自分で入力する' });
+await page.locator('#life').fill('1');
+if (!(await text('verdict')).includes('2〜100')) throw new Error('耐用年数の入力の案内が出ない');
+await page.locator('#life').fill('10');
+await page.locator('#cost').fill('80000');
+if (!(await text('verdict')).includes('全額を経費にできます')) throw new Error('10万円未満は全額');
+await page.locator('#cost').fill('450000');
+await shot('tools-genka-shokyaku');
+step('減価償却: 月割り・仕事の割合・1円を残す・耐用年数の入力・10万円未満');
+
 // サポートページからの導線
 await page.goto(`${base}/sakutto-invoice/`);
 await page.getByRole('link', { name: '源泉徴収税の計算ツール' }).click();
