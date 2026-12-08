@@ -40,7 +40,7 @@ const step = (m) => console.log('✓', m);
 
 // 一覧
 await page.goto(`${base}/tools/`);
-await page.getByText('請求書づくりに使える無料ツール').first().waitFor();
+await page.getByText('請求書と経費に使える無料ツール').first().waitFor();
 await page.getByText('App Store で近日公開').waitFor();
 await shot('tools-index');
 step('一覧ページとアプリの案内が出る');

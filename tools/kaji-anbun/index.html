@@ -16,7 +16,9 @@
 .exp .head { display: flex; gap: 8px; align-items: center; }
 .exp .head input { font-size: 16px; padding: 9px 12px; }
 .exp .del { font: inherit; border: 0; background: none; color: var(--accent); font-size: 13px; font-weight: 600; cursor: pointer; padding: 10px 4px; white-space: nowrap; }
-.exp .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.exp .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: end; }
+.basis { min-width: 520px; }
+.basis td:first-child { white-space: nowrap; font-weight: 700; }
 .exp .two input, .exp .one input { font-size: 17px; padding: 10px 12px; }
 .exp .sub { display: block; font-size: 12px; font-weight: 700; color: var(--sub); margin: 12px 0 5px; }
 .exp .seg button { font-size: 13px; padding: 8px 11px; }
@@ -67,13 +69,13 @@
   <h2>基準の選び方</h2>
   <p>「何％なら認められる」という決まった割合はありません。費用の性質に合った、説明できる基準を選びます。よく使われる考え方は次のとおりです。</p>
   <div class="card scroll">
-    <table>
+    <table class="basis">
       <thead><tr><th>費用</th><th>よく使われる基準</th><th>割合の出し方の例</th></tr></thead>
       <tbody>
         <tr><td>家賃</td><td>面積</td><td>仕事に使う広さ ÷ 家全体の広さ</td></tr>
         <tr><td>電気代</td><td>時間（または面積）</td><td>仕事をする時間 ÷ 1週間の時間（168時間）</td></tr>
-        <tr><td>通信費（ネット・スマホ）</td><td>時間・日数</td><td>仕事で使う時間や日数 ÷ 全体</td></tr>
-        <tr><td>車（ガソリン・保険・駐車場）</td><td>走行距離</td><td>仕事で走った距離 ÷ 全体の走行距離</td></tr>
+        <tr><td>通信費</td><td>時間・日数</td><td>仕事で使う時間や日数 ÷ 全体</td></tr>
+        <tr><td>車の費用</td><td>走行距離</td><td>仕事で走った距離 ÷ 全体の走行距離</td></tr>
       </tbody>
     </table>
     <p class="note">上の表は一般的な考え方の例で、国税庁が方法や割合を定めているものではありません。実態に合わない割合は認められないことがあります。</p>
@@ -115,7 +117,7 @@
   // 基準ごとの入力欄。a ÷ b（b が固定のものは whole）で割合を出す
   var BASES = {
     area: { label: '面積', a: '仕事に使う広さ（㎡）', b: '家全体の広さ（㎡）' },
-    time: { label: '時間', a: '仕事をする時間（1日・時間）', b: '仕事をする日数（週・日）' },
+    time: { label: '時間', a: '1日に仕事をする時間', b: '週に仕事をする日数' },
     distance: { label: '走行距離', a: '仕事で走った距離（km）', b: '全体の走行距離（km）' },
     direct: { label: '割合を入力', a: '仕事で使う割合（%）' },
   };
