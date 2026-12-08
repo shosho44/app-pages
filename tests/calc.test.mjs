@@ -113,3 +113,8 @@ test('減価償却: 一括償却は3年で3分の1ずつ。端数は最後の年
   assert.deepEqual(rows.map((r) => r.book), [100000, 50000, 0]);
   assert.equal(rows[0].expense, 25000);
 });
+
+test('減価償却: 耐用年数7年でも1円落ちない（100,000円 × 0.143 = 14,300円）', () => {
+  assert.equal(C.depreciation(100000, 7, 2026, 1, 100)[0].amount, 14300);
+  assert.equal(C.depreciation(1234000, 14, 2026, 1, 100)[0].amount, Math.floor((1234000 * 72) / 1000));
+});

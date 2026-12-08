@@ -146,11 +146,12 @@
   function depreciation(cost, life, year, month, ratio) {
     var rate = straightRate(life);
     if (!(cost > 1) || !(rate > 0) || !(month >= 1 && month <= 12)) return [];
-    var full = Math.floor(cost * rate);
+    // 償却率は千分率の整数で掛ける（0.143 のような小数を掛けると、誤差で1円少なくなる年数がある）
+    var permille = Math.round(rate * 1000);
     var book = cost, rows = [], y = year;
     while (book > 1 && rows.length < 120) {
       var months = rows.length === 0 ? 13 - month : 12;
-      var amount = Math.min(Math.floor((full * months) / 12), book - 1);
+      var amount = Math.min(Math.floor((cost * permille * months) / 12000), book - 1);
       if (amount <= 0) break;
       book -= amount;
       rows.push({ year: y, months: months, amount: amount, expense: Math.floor((amount * ratio) / 100), book: book });
