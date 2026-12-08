@@ -102,6 +102,32 @@ for (const href of ['../invoice-tax/', '../gensen/', '../']) {
 }
 step('書き方ページと内部リンク');
 
+// 家事按分
+await page.goto(`${base}/tools/kaji-anbun/`);
+await eq('tAll', '¥1,128,000');
+await eq('tBiz', '¥299,040'); // 家賃 240,000 ＋ 電気 23,040 ＋ 通信 36,000
+await eq('tPriv', '¥828,960');
+if (!(await text('memo')).includes('10㎡ ÷ 家全体 40㎡ ＝ 25%')) throw new Error('根拠のメモが出ない');
+await page.getByText('毎月の按分を、記録するだけで自動に。').waitFor();
+step('家事按分: 初期表示の合計・根拠のメモ・帳簿アプリの案内');
+await page.locator('#monthly0').fill('100,000');
+await eq('tBiz', '¥359,040');
+if (!(await page.locator('#monthly0').evaluate((e) => e === document.activeElement))) throw new Error('入力中にカーソルが外れる');
+await page.locator('#a0').fill('50');
+if (!(await text('out0')).includes('全体以下')) throw new Error('全体を超えたときの案内が出ない');
+await page.locator('#a0').fill('10');
+await page.getByRole('button', { name: '＋ 費用を追加' }).click();
+await page.locator('.exp').nth(3).getByLabel('費用の名前').fill('車');
+await page.locator('#monthly3').fill('15000');
+await page.locator('.exp').nth(3).getByRole('button', { name: '走行距離' }).click();
+await page.locator('#a3').fill('300');
+await page.locator('#b3').fill('1000');
+await eq('tBiz', '¥413,040');
+await page.locator('.exp').nth(3).getByRole('button', { name: '削除' }).click();
+await eq('tBiz', '¥359,040');
+await shot('tools-kaji-anbun');
+step('家事按分: 金額の変更・費用の追加と削除・走行距離');
+
 // サポートページからの導線
 await page.goto(`${base}/sakutto-invoice/`);
 await page.getByRole('link', { name: '源泉徴収税の計算ツール' }).click();

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>家事按分の計算ツール｜家賃・電気代・通信費・車をまとめて計算</title>
+<meta name="description" content="自宅で仕事をする個人事業主・副業の方向け。家賃・電気代・通信費・車の費用を、面積・時間・走行距離の割合で仕事の分に分けます。複数の費用を1画面でまとめて計算し、割合の根拠のメモも作れます。登録不要・無料。">
+<link rel="canonical" href="https://shosho44.github.io/app-pages/tools/kaji-anbun/">
+<meta property="og:title" content="家事按分の計算ツール｜家賃・電気代・通信費・車をまとめて計算">
+<meta property="og:description" content="家賃・電気代・通信費・車の費用を、面積・時間・走行距離の割合で仕事の分に分けます。根拠のメモつき。登録不要・無料。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../tools.css">
+<style>
+.exp { border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin: 12px 0; }
+.exp .head { display: flex; gap: 8px; align-items: center; }
+.exp .head input { font-size: 16px; padding: 9px 12px; }
+.exp .del { font: inherit; border: 0; background: none; color: var(--accent); font-size: 13px; font-weight: 600; cursor: pointer; padding: 10px 4px; white-space: nowrap; }
+.exp .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.exp .two input, .exp .one input { font-size: 17px; padding: 10px 12px; }
+.exp .sub { display: block; font-size: 12px; font-weight: 700; color: var(--sub); margin: 12px 0 5px; }
+.exp .seg button { font-size: 13px; padding: 8px 11px; }
+.exp .out { background: var(--soft); border-radius: 10px; padding: 10px 12px; font-size: 14px; margin-top: 12px; line-height: 1.7; }
+.exp .out b { font-variant-numeric: tabular-nums; }
+#memo { white-space: pre-wrap; font-size: 13px; line-height: 1.8; background: var(--soft); border-radius: 10px; padding: 12px; margin: 10px 0; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"家事按分とは何ですか？","acceptedAnswer":{"@type":"Answer","text":"自宅の家賃や電気代のように、生活と仕事の両方にかかわる費用（家事関連費）を、仕事の分と生活の分に分けることです。必要経費にできるのは、仕事の分として明らかに区分できる金額だけです。"}},
+{"@type":"Question","name":"家事按分の割合に決まりはありますか？","acceptedAnswer":{"@type":"Answer","text":"「何％まで」という決まった割合はありません。国税庁は、取引の記録などに基づいて、業務の遂行上直接必要であったことが明らかに区分できる金額に限って必要経費になる、としています。面積・時間・走行距離など、説明できる基準で割合を決め、根拠を残しておくことが大切です。"}},
+{"@type":"Question","name":"家事按分の計算はどうやりますか？","acceptedAnswer":{"@type":"Answer","text":"費用の金額に、仕事で使った割合を掛けます。たとえば家賃が月8万円で、40㎡のうち10㎡を仕事に使っているなら、割合は25%、仕事の分は月2万円（年24万円）です。"}}
+]}
+</script>
+</head>
+<body data-app="chobo">
+<div class="wrap">
+  <header class="site"><a href="/app-pages/sakutto-chobo/">サクッと帳簿</a> › <a href="../">無料ツール</a> › 家事按分の計算</header>
+  <h1>家事按分の計算ツール</h1>
+  <p class="lead">自宅で仕事をしている方の家賃・電気代・通信費・車の費用を、仕事の分と生活の分に分けます。費用ごとに基準（面積・時間・走行距離）を選べて、1年分の合計と、割合の根拠のメモまで1画面で作れます。入力した数字はどこにも送信されません。</p>
+
+  <div class="card">
+    <div id="list"></div>
+    <button type="button" class="btn" id="add">＋ 費用を追加</button>
+
+    <div class="result" aria-live="polite">
+      <dl>
+        <div class="row"><dt>1年間の支払いの合計</dt><dd id="tAll">—</dd></div>
+        <div class="row minus"><dt>生活の分（経費にならない）</dt><dd id="tPriv">—</dd></div>
+        <div class="row big"><dt>仕事の分（1年間の経費）</dt><dd id="tBiz">—</dd></div>
+      </dl>
+      <div class="formula">月額 × 12か月 × 仕事で使う割合 で計算しています。割合は1%未満を四捨五入、金額は1円未満を切り捨てています。年の途中で始めた場合や月ごとに金額が違う場合は、実際に払った金額に同じ割合を掛けてください。</div>
+    </div>
+  </div>
+
+  <h2>割合の根拠のメモ</h2>
+  <p>按分の割合は、あとから「なぜこの割合なのか」を説明できるようにしておくと安心です。上の入力から、控えとして残せるメモを作ります。</p>
+  <div class="card">
+    <div id="memo"></div>
+    <div class="actions"><button type="button" class="btn" id="copy">メモをコピー</button><span class="note" id="copied" role="status"></span></div>
+  </div>
+
+  <h2>家事按分とは</h2>
+  <p>自宅の家賃や電気代のように、1つの支払いが生活と仕事の両方にかかわるものを「家事関連費」といいます。国税庁は、家事関連費のうち必要経費になるのは「取引の記録などに基づいて、業務遂行上直接必要であったことが明らかに区分できる場合のその区分できる金額」に限られる、としています。</p>
+  <p>つまり、全額を経費にすることはできず、仕事の分だけを取り出す必要があります。この取り出す作業が家事按分です。</p>
+
+  <h2>基準の選び方</h2>
+  <p>「何％なら認められる」という決まった割合はありません。費用の性質に合った、説明できる基準を選びます。よく使われる考え方は次のとおりです。</p>
+  <div class="card scroll">
+    <table>
+      <thead><tr><th>費用</th><th>よく使われる基準</th><th>割合の出し方の例</th></tr></thead>
+      <tbody>
+        <tr><td>家賃</td><td>面積</td><td>仕事に使う広さ ÷ 家全体の広さ</td></tr>
+        <tr><td>電気代</td><td>時間（または面積）</td><td>仕事をする時間 ÷ 1週間の時間（168時間）</td></tr>
+        <tr><td>通信費（ネット・スマホ）</td><td>時間・日数</td><td>仕事で使う時間や日数 ÷ 全体</td></tr>
+        <tr><td>車（ガソリン・保険・駐車場）</td><td>走行距離</td><td>仕事で走った距離 ÷ 全体の走行距離</td></tr>
+      </tbody>
+    </table>
+    <p class="note">上の表は一般的な考え方の例で、国税庁が方法や割合を定めているものではありません。実態に合わない割合は認められないことがあります。</p>
+  </div>
+
+  <h3>計算例</h3>
+  <ul>
+    <li>家賃 月8万円、40㎡のうち10㎡が仕事場：10 ÷ 40 ＝ 25% → 月2万円、<b>年24万円</b></li>
+    <li>電気代 月8,000円、1日8時間・週5日仕事：40時間 ÷ 168時間 ≒ 24% → <b>年23,040円</b></li>
+    <li>車の費用 月15,000円、月1,000kmのうち仕事で300km：30% → <b>年54,000円</b></li>
+  </ul>
+
+  <h2>よくある質問</h2>
+  <h3>割合は毎年見直す必要がありますか？</h3>
+  <p>働き方や住まいが変わったら見直します。引っ越した、仕事部屋を変えた、在宅の日数が変わった、というときは、割合と根拠のメモを作り直しておくと、あとで説明しやすくなります。</p>
+  <h3>根拠として何を残しておけばいいですか？</h3>
+  <p>間取り図や賃貸契約書（面積）、仕事をした日や時間の記録、車の走行距離の記録などです。国税庁の説明にある「取引の記録などに基づいて…明らかに区分できる」ことを示す材料になります。</p>
+  <h3>毎月の記録はどう付ければいいですか？</h3>
+  <p>支払った金額をそのまま記録し、決めた割合を掛けた金額を経費として集計します。支払いのたびに手で計算すると間違えやすいので、科目ごとに割合を決めておいて自動で計算する方法が楽です。</p>
+  <h3>水道代やガス代も按分できますか？</h3>
+  <p>仕事で使っていることを説明できる場合に限られます。自宅でのデスクワークでは、仕事との関係を説明しにくい費用です。迷うときは、税務署か税理士に確認してください。</p>
+
+  <h2>参考にした情報</h2>
+  <ul class="note">
+    <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm" rel="noopener">国税庁 タックスアンサー No.2210 必要経費の知識</a>（令和8年4月1日現在法令等）</li>
+  </ul>
+  <p class="note">2026年12月時点の情報をもとに作成しています。</p>
+
+  <div id="cta"></div>
+  <footer id="foot"></footer>
+</div>
+<script src="../calc.js"></script>
+<script src="../site.js"></script>
+<script>
+(function () {
+  'use strict';
+  var C = window.TaxCalc;
+  var $ = function (id) { return document.getElementById(id); };
+  // 基準ごとの入力欄。a ÷ b（b が固定のものは whole）で割合を出す
+  var BASES = {
+    area: { label: '面積', a: '仕事に使う広さ（㎡）', b: '家全体の広さ（㎡）' },
+    time: { label: '時間', a: '仕事をする時間（1日・時間）', b: '仕事をする日数（週・日）' },
+    distance: { label: '走行距離', a: '仕事で走った距離（km）', b: '全体の走行距離（km）' },
+    direct: { label: '割合を入力', a: '仕事で使う割合（%）' },
+  };
+  var items = [
+    { name: '家賃', monthly: '80000', base: 'area', a: '10', b: '40' },
+    { name: '電気代', monthly: '8000', base: 'time', a: '8', b: '5' },
+    { name: '通信費（ネット・スマホ）', monthly: '6000', base: 'direct', a: '50', b: '' },
+  ];
+
+  function ratioOf(it) {
+    var a = C.parseAmount(it.a), b = C.parseAmount(it.b);
+    if (it.base === 'direct') return a >= 0 && a <= 100 ? Math.round(a) : NaN;
+    if (it.base === 'time') return a <= 24 && b <= 7 ? C.ratioOf(a * b, 168) : NaN;
+    return a <= b ? C.ratioOf(a, b) : NaN;
+  }
+  function reason(it, ratio) {
+    if (it.base === 'area') return '仕事に使う広さ ' + it.a + '㎡ ÷ 家全体 ' + it.b + '㎡ ＝ ' + ratio + '%';
+    if (it.base === 'time') return '仕事をする時間 1日' + it.a + '時間 × 週' + it.b + '日 ÷ 168時間（1週間）＝ ' + ratio + '%';
+    if (it.base === 'distance') return '仕事で走った距離 ' + it.a + 'km ÷ 全体 ' + it.b + 'km ＝ ' + ratio + '%';
+    return '仕事で使う割合 ' + ratio + '%';
+  }
+  function el(tag, attrs, text) {
+    var e = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function field(it, key, label, i, mode) {
+    var wrap = el('div');
+    var id = key + i;
+    wrap.appendChild(el('label', { class: 'sub', for: id }, label));
+    var input = el('input', { type: 'text', id: id, inputmode: mode || 'decimal', autocomplete: 'off' });
+    input.value = it[key];
+    input.addEventListener('input', function () { it[key] = input.value; update(); });
+    wrap.appendChild(input);
+    return wrap;
+  }
+
+  // 入力欄を作り直す（費用の追加・削除・基準の切り替えのとき）
+  function build() {
+    var list = $('list');
+    list.textContent = '';
+    items.forEach(function (it, i) {
+      var box = el('div', { class: 'exp' });
+      var head = el('div', { class: 'head' });
+      var name = el('input', { type: 'text', 'aria-label': '費用の名前', placeholder: '費用の名前', autocomplete: 'off' });
+      name.value = it.name;
+      name.addEventListener('input', function () { it.name = name.value; update(); });
+      head.appendChild(name);
+      if (items.length > 1) {
+        var del = el('button', { type: 'button', class: 'del' }, '削除');
+        del.addEventListener('click', function () { items.splice(i, 1); build(); });
+        head.appendChild(del);
+      }
+      box.appendChild(head);
+
+      var one = el('div', { class: 'one' });
+      one.appendChild(field(it, 'monthly', '1か月の金額（円）', i, 'numeric'));
+      box.appendChild(one);
+
+      box.appendChild(el('span', { class: 'sub' }, '分ける基準'));
+      var seg = el('div', { class: 'seg', role: 'group', 'aria-label': it.name + 'を分ける基準' });
+      Object.keys(BASES).forEach(function (k) {
+        var b = el('button', { type: 'button', 'aria-pressed': String(it.base === k) }, BASES[k].label);
+        b.addEventListener('click', function () {
+          if (it.base === k) return;
+          it.base = k; it.a = ''; it.b = '';
+          build();
+        });
+        seg.appendChild(b);
+      });
+      box.appendChild(seg);
+
+      var def = BASES[it.base];
+      var two = el('div', { class: def.b ? 'two' : 'one' });
+      two.appendChild(field(it, 'a', def.a, i));
+      if (def.b) two.appendChild(field(it, 'b', def.b, i));
+      box.appendChild(two);
+
+      box.appendChild(el('div', { class: 'out', id: 'out' + i }));
+      list.appendChild(box);
+    });
+    update();
+  }
+
+  // 結果だけを書き換える（入力中にカーソルが飛ばないように、入力欄は作り直さない）
+  function update() {
+    var ratios = items.map(ratioOf);
+    var r = C.anbun(items.map(function (it, i) { return { monthly: C.parseAmount(it.monthly), ratio: ratios[i] }; }));
+    var memo = [];
+    items.forEach(function (it, i) {
+      var out = $('out' + i), row = r.rows[i];
+      out.textContent = '';
+      if (!row.ok) {
+        out.textContent = !(C.parseAmount(it.monthly) > 0) ? '1か月の金額を数字で入力してください。'
+          : it.base === 'direct' ? '割合を 0〜100 の数字で入力してください。'
+          : it.base === 'time' ? '1日の時間（24以下）と、週の日数（7以下）を入力してください。'
+          : '2つの数字を入力してください（仕事の分は、全体以下にします）。';
+        return;
+      }
+      out.appendChild(document.createTextNode('仕事で使う割合 '));
+      out.appendChild(el('b', {}, ratios[i] + '%'));
+      out.appendChild(document.createTextNode(' → 仕事の分は 月 '));
+      out.appendChild(el('b', {}, C.yen(row.monthlyBusiness)));
+      out.appendChild(document.createTextNode('、年 '));
+      out.appendChild(el('b', {}, C.yen(row.business)));
+      memo.push('・' + (it.name || '費用') + '：' + reason(it, ratios[i]) + '\n　月額 ' + C.yen(Math.floor(C.parseAmount(it.monthly))) + ' → 仕事の分 年 ' + C.yen(row.business));
+    });
+    var any = r.rows.some(function (x) { return x.ok; });
+    $('tAll').textContent = any ? C.yen(r.total.annual) : '—';
+    $('tPriv').textContent = any ? C.yen(r.total.personal) : '—';
+    $('tBiz').textContent = any ? C.yen(r.total.business) : '—';
+    $('memo').textContent = any
+      ? '家事按分の割合と根拠\n' + memo.join('\n') + '\n合計：仕事の分 年 ' + C.yen(r.total.business) + '（支払いの合計 年 ' + C.yen(r.total.annual) + '）'
+      : '費用を入力すると、ここにメモができます。';
+    $('copied').textContent = '';
+  }
+
+  $('add').addEventListener('click', function () {
+    items.push({ name: '', monthly: '', base: 'direct', a: '', b: '' });
+    build();
+    var boxes = document.querySelectorAll('.exp');
+    boxes[boxes.length - 1].querySelector('input').focus();
+  });
+  $('copy').addEventListener('click', function () {
+    var text = $('memo').textContent;
+    var done = function (ok) { $('copied').textContent = ok ? 'コピーしました' : 'コピーできませんでした。メモを長押しして選択してください。'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+    else done(false);
+  });
+  build();
+})();
+</script>
+</body>
+</html>

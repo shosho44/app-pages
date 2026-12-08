@@ -95,5 +95,23 @@
     return { rows: rows, total: total, perLineTax: perLineTax };
   }
 
-  return { parseAmount: parseAmount, yen: yen, withholding: withholding, fromNet: fromNet, netFromGross: netFromGross, fromPayable: fromPayable, invoiceTax: invoiceTax };
+  /** 家事按分の割合（%・整数）。part ÷ whole を四捨五入。計算できなければ NaN、100% を超えたら 100 */
+  function ratioOf(part, whole) {
+    if (!(whole > 0) || !(part >= 0)) return NaN;
+    return Math.min(100, Math.round((part / whole) * 100));
+  }
+
+  /** 家事按分。items: [{ monthly: 月額, ratio: 仕事で使う割合(%) }]。仕事の分は1円未満切り捨て */
+  function anbun(items) {
+    var rows = items.map(function (it) {
+      var ok = it.monthly > 0 && it.ratio >= 0 && it.ratio <= 100;
+      var annual = ok ? Math.floor(it.monthly) * 12 : 0;
+      var business = ok ? Math.floor((annual * it.ratio) / 100) : 0;
+      return { ok: ok, annual: annual, business: business, personal: annual - business, monthlyBusiness: ok ? Math.floor((Math.floor(it.monthly) * it.ratio) / 100) : 0 };
+    });
+    var total = rows.reduce(function (a, r) { return { annual: a.annual + r.annual, business: a.business + r.business, personal: a.personal + r.personal }; }, { annual: 0, business: 0, personal: 0 });
+    return { rows: rows, total: total };
+  }
+
+  return { ratioOf: ratioOf, anbun: anbun, parseAmount: parseAmount, yen: yen, withholding: withholding, fromNet: fromNet, netFromGross: netFromGross, fromPayable: fromPayable, invoiceTax: invoiceTax };
 });

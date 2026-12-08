@@ -56,3 +56,19 @@ test('入力のゆらぎ', () => {
   assert.ok(Number.isNaN(C.parseAmount('abc')));
   assert.ok(Number.isNaN(C.parseAmount('')));
 });
+
+test('家事按分: 割合は四捨五入した整数（10㎡ ÷ 40㎡ = 25%、40時間 ÷ 168時間 = 24%）', () => {
+  assert.equal(C.ratioOf(10, 40), 25);
+  assert.equal(C.ratioOf(40, 168), 24);
+  assert.equal(C.ratioOf(50, 40), 100);
+  assert.ok(Number.isNaN(C.ratioOf(10, 0)));
+  assert.ok(Number.isNaN(C.ratioOf(NaN, 40)));
+});
+test('家事按分: 月額×12か月に割合を掛け、仕事の分は1円未満切り捨て。合計は足し算と一致する', () => {
+  const r = C.anbun([{ monthly: 80000, ratio: 25 }, { monthly: 8000, ratio: 24 }, { monthly: 6000, ratio: 50 }, { monthly: 0, ratio: 50 }, { monthly: 3333, ratio: 33 }]);
+  assert.deepEqual(r.rows.map((x) => x.business), [240000, 23040, 36000, 0, 13198]);
+  assert.equal(r.rows[3].ok, false);
+  assert.equal(r.rows[4].monthlyBusiness, 1099);
+  assert.equal(r.total.annual, 960000 + 96000 + 72000 + 39996);
+  assert.equal(r.total.business + r.total.personal, r.total.annual);
+});
