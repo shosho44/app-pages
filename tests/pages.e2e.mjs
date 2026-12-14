@@ -204,6 +204,10 @@ await page.getByRole('heading', { name: '褒められている点' }).waitFor();
 await page.getByText('この結果をもとに作った、記録のアプリです。').waitFor();
 await shot('research-chobo-app-reviews');
 step('レビューの分類のページ');
+await page.getByRole('link', { name: '副業・個人事業主の帳簿アプリの選び方' }).click();
+await page.getByRole('heading', { name: '確かめる8つの点' }).waitFor();
+await shot('research-chobo-app-erabikata');
+step('選び方のページ');
 
 // 副業の確定申告の判定と税金
 await page.goto(`${base}/tools/fukugyo-zeikin/`);
