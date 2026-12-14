@@ -10,11 +10,12 @@ const ROOT = new URL('../', import.meta.url).pathname;
 const OUT = process.argv[2];
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.xml': 'application/xml' };
 
-// GitHub Pages と同じく /app-pages/ 配下で配信する
+// 公開先と同じ置き場所で配信する（独自ドメインに移したら、空にする。scripts/pages-domain.mjs が書き換える）
+const PREFIX = '/app-pages';
 const server = createServer(async (req, res) => {
   let path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
-  if (!path.startsWith('/app-pages/')) return res.writeHead(404).end();
-  path = join(ROOT, path.slice('/app-pages/'.length));
+  if (!path.startsWith(PREFIX + '/')) return res.writeHead(404).end();
+  path = join(ROOT, path.slice(PREFIX.length + 1));
   try {
     if ((await stat(path)).isDirectory()) path = join(path, 'index.html');
     res.writeHead(200, { 'content-type': MIME[extname(path)] ?? 'application/octet-stream' }).end(await readFile(path));
@@ -22,7 +23,7 @@ const server = createServer(async (req, res) => {
     res.writeHead(404).end('not found');
   }
 }).listen(0);
-const base = `http://localhost:${server.address().port}/app-pages`;
+const base = `http://localhost:${server.address().port}${PREFIX}`;
 
 const browser = await chromium.launch({ channel: 'chrome' });
 const page = await (await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, locale: 'ja-JP' })).newPage();
@@ -208,6 +209,14 @@ await page.getByRole('link', { name: '副業・個人事業主の帳簿アプリ
 await page.getByRole('heading', { name: '確かめる8つの点' }).waitFor();
 await shot('research-chobo-app-erabikata');
 step('選び方のページ');
+
+// トップ
+await page.goto(`${base}/`);
+await page.getByRole('heading', { name: 'サクッとアプリ', exact: true }).waitFor();
+await page.getByRole('link', { name: /ツールの一覧/ }).click();
+await page.getByRole('heading', { name: '請求書と経費に使える無料ツール' }).waitFor();
+await shot('top');
+step('トップのページ');
 
 // 副業の確定申告の判定と税金
 await page.goto(`${base}/tools/fukugyo-zeikin/`);
