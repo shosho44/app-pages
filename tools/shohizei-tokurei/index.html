@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>消費税の2割特例・3割特例・簡易課税の計算ツール｜個人事業主のインボイス</title>
+<meta name="description" content="インボイス登録をした個人事業主・フリーランス向け。1年の売上から、2割特例（2026年分まで）・3割特例（2027年分・2028年分）・簡易課税で納める消費税の目安を並べて比べます。登録不要・無料。">
+<link rel="canonical" href="https://shosho44.github.io/app-pages/tools/shohizei-tokurei/">
+<meta property="og:title" content="消費税の2割特例・3割特例・簡易課税の計算ツール">
+<meta property="og:description" content="1年の売上から、2割特例・3割特例・簡易課税で納める消費税の目安を並べて比べます。登録不要・無料。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../tools.css">
+<style>
+.field select { font: inherit; font-size: 16px; width: 100%; padding: 12px; border-radius: 12px; border: 1.5px solid var(--line); background: #FBFCFD; color: var(--ink); }
+.field select:focus { outline: 3px solid #9DBBE0; outline-offset: 1px; }
+.cmp td.num b { font-size: 17px; }
+.cmp tr.best td { background: var(--soft); }
+.cmp .tag { display: inline-block; font-size: 11px; font-weight: 700; background: var(--primary); color: #fff; border-radius: 999px; padding: 0 8px; margin-left: 6px; line-height: 1.7; }
+.cmp .off { color: var(--sub); }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"2割特例はいつまで使えますか？","acceptedAnswer":{"@type":"Answer","text":"令和5年10月1日から令和8年9月30日までの日の属する課税期間が対象です。個人事業者は、2026年分（令和8年分）の申告までです。"}},
+{"@type":"Question","name":"3割特例とは何ですか？","acceptedAnswer":{"@type":"Answer","text":"個人事業者が2027年分（令和9年分）と2028年分（令和10年分）の申告で使える措置です。インボイスの登録をきっかけに課税事業者になった方で、2年前（基準期間）の課税売上高が1,000万円以下の年が対象です。納める消費税を、売上にかかる消費税額の3割にできます。"}},
+{"@type":"Question","name":"2割特例と簡易課税は、どちらが得ですか？","acceptedAnswer":{"@type":"Answer","text":"納める割合は、2割特例が売上の消費税の20%、簡易課税は事業の種類によって10%〜60%です。卸売業（10%）を除けば、2割特例のほうが少なくなるか、同じになります。"}}
+]}
+</script>
+</head>
+<body data-app="chobo" data-cta-head="売上を記録するだけで、消費税の目安も自動に。" data-cta-body="iPhoneアプリ「サクッと帳簿」なら、売上と経費を記録するだけで、このページと同じ消費税の目安と、所得税・住民税の目安が出ます。毎月、税金用に取っておく額もホームに表示。アカウント登録は不要。毎月30件まで無料です。">
+<div class="wrap">
+  <header class="site"><a href="/app-pages/sakutto-chobo/">サクッと帳簿</a> › <a href="../">無料ツール</a> › 消費税の2割特例・3割特例・簡易課税</header>
+  <h1>消費税の2割特例・3割特例・簡易課税の計算ツール</h1>
+  <p class="lead">インボイスの登録をして、消費税を納めることになった個人事業主・フリーランスの方向けです。1年の売上から、それぞれの方法で納める消費税のおおよその額を並べて比べます。入力した数字はどこにも送信されません。</p>
+
+  <div class="card">
+    <div class="field">
+      <span class="label">どの年の分ですか</span>
+      <div class="seg" role="group" aria-label="年分">
+        <button type="button" data-year="2026" aria-pressed="true">2026年分</button>
+        <button type="button" data-year="2027" aria-pressed="false">2027年分</button>
+        <button type="button" data-year="2028" aria-pressed="false">2028年分</button>
+        <button type="button" data-year="2029" aria-pressed="false">2029年分</button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="sales">1年間の売上（税込）</label>
+      <input type="text" id="sales" inputmode="numeric" autocomplete="off" value="5500000">
+      <div class="hint">すべて税率10%の売上として計算します。</div>
+    </div>
+    <div class="field">
+      <label for="kind">事業の種類（簡易課税の計算に使います）</label>
+      <select id="kind">
+        <option value="90">第一種: 卸売業（みなし仕入率 90%）</option>
+        <option value="80">第二種: 小売業など（80%）</option>
+        <option value="70">第三種: 製造業・建設業など（70%）</option>
+        <option value="60">第四種: 飲食店業など（60%）</option>
+        <option value="50" selected>第五種: サービス業など（50%）</option>
+        <option value="40">第六種: 不動産業（40%）</option>
+      </select>
+      <div class="hint">第五種は、運輸通信業、金融・保険業、サービス業（飲食店業を除く）です。第四種は、ほかのどれにも当たらない事業（飲食店業など）です。どれに当たるか迷うときは、税務署に確かめてください。</div>
+    </div>
+
+    <div class="result" aria-live="polite">
+      <div class="scroll">
+        <table class="cmp">
+          <thead><tr><th>計算の方法</th><th class="num">納める割合</th><th class="num">納める消費税の目安</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="formula" id="formula"></div>
+      <div class="warn" id="warn" hidden></div>
+    </div>
+  </div>
+
+  <h2>3つの方法の違い</h2>
+  <div class="card scroll">
+    <table>
+      <thead><tr><th>方法</th><th>納める額</th><th>使える期間・条件</th></tr></thead>
+      <tbody>
+        <tr><td>2割特例</td><td>売上にかかる消費税額の2割</td><td>インボイスの登録をきっかけに、免税事業者から課税事業者になった方。個人事業者は2026年分（令和8年分）の申告まで。2年前（基準期間）の課税売上高が1,000万円を超える年は使えない。事前の届出は不要（申告書に、適用を受けることを書く）</td></tr>
+        <tr><td>3割特例</td><td>売上にかかる消費税額の3割</td><td>個人事業者だけ（法人は対象外）。2027年分（令和9年分）と2028年分（令和10年分）。インボイスの登録をきっかけに課税事業者になった方で、2年前（基準期間）の課税売上高が1,000万円以下の年。事前の届出は不要</td></tr>
+        <tr><td>簡易課税</td><td>売上にかかる消費税額 ×（100% − みなし仕入率）</td><td>2年前（基準期間）の課税売上高が5,000万円以下。原則として、使いたい年が始まる前の日までに届出書を出す</td></tr>
+      </tbody>
+    </table>
+    <p class="note">もう1つ、実際に払った消費税を差し引く「一般課税（本則課税）」があります。仕入れや経費で払った消費税を集計する必要があるため、このツールでは計算していません。経費が多い年や、大きな設備を買った年は、一般課税のほうが少なくなることがあります。</p>
+  </div>
+
+  <h3>特例のあとに、簡易課税へ移るとき</h3>
+  <p>2割特例や3割特例を使った年の次の年から簡易課税にしたい場合は、届出書の期限に特例があります。国税庁の説明では、特例を使った課税期間の「翌課税期間に係る確定申告期限まで」に届出書を出せば、その翌課税期間から簡易課税を使えます。たとえば、2026年分まで2割特例を使った個人事業者が、2027年分から簡易課税にする場合です。期限は、国税庁のページか税務署で必ず確かめてください。</p>
+
+  <h2>計算のしかた</h2>
+  <ol>
+    <li>税込の売上 × 100 ÷ 110 で、税抜の売上（課税標準額）を出します。1,000円未満は切り捨てます。</li>
+    <li>税抜の売上 × 7.8% が、売上にかかる消費税額（国税）です。</li>
+    <li>2割特例は 20%、3割特例は 30%、簡易課税は（100% − みなし仕入率）を掛けます。100円未満は切り捨てます。</li>
+    <li>地方消費税は、3 の額 × 22 ÷ 78 です。100円未満は切り捨てます。3 と 4 の合計が、納める額です。</li>
+  </ol>
+  <p>計算例（2027年分、税込の売上 550万円、サービス業）: 税抜の売上 500万円 → 売上にかかる消費税額 39万円。3割特例なら 11万7,000円 ＋ 地方消費税 3万3,000円 ＝ <b>15万円</b>。簡易課税（第五種）なら 19万5,000円 ＋ 5万5,000円 ＝ <b>25万円</b>。</p>
+
+  <h2>よくある質問</h2>
+  <h3>2割特例はいつまで使えますか？</h3>
+  <p>令和5年10月1日から令和8年9月30日までの日の属する課税期間が対象です。個人事業者の課税期間は1月1日から12月31日なので、2026年分（2027年3月31日までに申告する分）が最後になります。</p>
+  <h3>2割特例が使えないのは、どんなときですか？</h3>
+  <p>2年前（基準期間）の課税売上高が1,000万円を超える年など、インボイスの登録に関係なく課税事業者になる年は、使えません。3割特例も同じです。ほかにも、使えない場合が決められています（高額な資産を仕入れた場合など）。</p>
+  <h3>食品を売っている場合は？</h3>
+  <p>このツールは、売上をすべて税率10%として計算しています。軽減税率（8%）の売上がある方は、実際の額と変わります。また、国税庁は、2027年4月1日から2029年3月31日までの2年間、飲食料品の譲渡について消費税率が引き下げられる、と案内しています。飲食料品を売っている方は、その期間の計算が変わります。</p>
+  <h3>消費税の申告は、いつまでにしますか？</h3>
+  <p>個人事業者は、翌年の3月31日までに申告して納めます。所得税の確定申告（3月15日まで）とは期限が違います。</p>
+  <h3>納める消費税を、毎月どのくらい取っておけばいいですか？</h3>
+  <p>上の表の額を12で割った額が、1か月の目安です。売上が入るたびに、納める割合の分を別の口座に移しておくと、申告のときに慌てずに済みます。</p>
+
+  <h2>参考にした情報</h2>
+  <ul class="note">
+    <li><a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/invoice-review/index.htm" rel="noopener">国税庁 インボイス制度の見直しについて</a></li>
+    <li><a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/114.pdf" rel="noopener">国税庁 インボイスQ&amp;A 問114（2割特例）</a>・<a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/114-2.pdf" rel="noopener">問114-2（3割特例）</a>・<a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/115-2.pdf" rel="noopener">問115-2（3割特例が使えない場合）</a></li>
+    <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6371.htm" rel="noopener">国税庁 タックスアンサー No.6371 端数計算</a>・<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6303.htm" rel="noopener">No.6303 消費税の税率</a>・<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6601.htm" rel="noopener">No.6601 申告と納付の期限</a></li>
+    <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6505.htm" rel="noopener">国税庁 タックスアンサー No.6505 簡易課税制度</a></li>
+    <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6509.htm" rel="noopener">国税庁 タックスアンサー No.6509 簡易課税制度の事業区分</a></li>
+  </ul>
+  <p class="note">2026年12月時点の情報（国税庁のページは、令和8年4月1日現在の法令等）をもとに作成しています。目安の計算で、申告用の計算ではありません。</p>
+
+  <div id="cta"></div>
+  <footer id="foot"></footer>
+</div>
+<script src="../calc.js"></script>
+<script src="../site.js"></script>
+<script>
+(function () {
+  'use strict';
+  var C = window.TaxCalc;
+  var $ = function (id) { return document.getElementById(id); };
+  var year = 2026;
+  document.querySelectorAll('[data-year]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      year = Number(b.getAttribute('data-year'));
+      document.querySelectorAll('[data-year]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      render();
+    });
+  });
+  $('sales').addEventListener('input', render);
+  $('kind').addEventListener('change', render);
+
+  function cell(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function render() {
+    var sales = C.parseAmount($('sales').value);
+    var rows = $('rows');
+    rows.textContent = '';
+    $('warn').hidden = true;
+    if (!(sales > 0) || sales > 1e11) {
+      $('formula').textContent = '売上を、数字で入力してください。';
+      return;
+    }
+    var deemed = Number($('kind').value);
+    var sp = C.vatSpecialRatio(year);
+    var list = [
+      { id: 'r2', name: '2割特例', ratio: 20, on: sp === 20, off: year >= 2027 ? '2026年分で終わり' : '' },
+      { id: 'r3', name: '3割特例', ratio: 30, on: sp === 30, off: year <= 2026 ? '2027年分から' : '2028年分で終わり' },
+      { id: 'rs', name: '簡易課税', ratio: 100 - deemed, on: true, off: '' },
+    ];
+    var totals = list.filter(function (x) { return x.on; }).map(function (x) { return C.vat(sales, x.ratio).total; });
+    var best = Math.min.apply(null, totals);
+    list.forEach(function (x) {
+      var tr = document.createElement('tr');
+      var r = C.vat(sales, x.ratio);
+      var name = cell('td', x.on ? '' : 'off', x.name);
+      if (x.on && r.total === best && totals.length > 1) { tr.className = 'best'; name.appendChild(cell('span', 'tag', 'いちばん少ない')); }
+      tr.appendChild(name);
+      tr.appendChild(cell('td', 'num' + (x.on ? '' : ' off'), x.on ? x.ratio + '%' : '—'));
+      var amount = cell('td', 'num' + (x.on ? '' : ' off'));
+      amount.id = x.id;
+      if (x.on) amount.appendChild(cell('b', '', C.yen(r.total)));
+      else amount.textContent = '使えません（' + x.off + '）';
+      tr.appendChild(amount);
+      rows.appendChild(tr);
+    });
+    var base = C.vat(sales, 100);
+    $('formula').textContent = '税抜の売上 ' + C.yen(base.base) + ' × 7.8% ＝ 売上にかかる消費税額 ' + C.yen(base.salesTax) + '（国税）。これに納める割合を掛け、地方消費税（国税の 22/78）を足しています。';
+    if (base.base > 10000000) {
+      $('warn').hidden = false;
+      $('warn').textContent = '税抜の売上が1,000万円を超えています。2年後は、2割特例・3割特例が使えない年になります。';
+    }
+  }
+  render();
+})();
+</script>
+</body>
+</html>

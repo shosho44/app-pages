@@ -118,3 +118,25 @@ test('減価償却: 耐用年数7年でも1円落ちない（100,000円 × 0.143
   assert.equal(C.depreciation(100000, 7, 2026, 1, 100)[0].amount, 14300);
   assert.equal(C.depreciation(1234000, 14, 2026, 1, 100)[0].amount, Math.floor((1234000 * 72) / 1000));
 });
+
+test('副業の税金: 利益30万円・税率20% → 所得税61,260円・住民税30,000円（帳簿アプリの計算と同じ）', () => {
+  assert.deepEqual(C.sideTax(300000, 20), { profit: 300000, over: true, incomeTax: 61260, residentTax: 30000, total: 91260, left: 208740 });
+  assert.equal(C.sideTax(333333, 5).incomeTax, 17016);
+});
+test('副業の税金: 20万円ちょうどは「超える」に入らない。赤字は 0', () => {
+  assert.equal(C.sideTax(200000, 10).over, false);
+  assert.equal(C.sideTax(200001, 10).over, true);
+  assert.equal(C.sideTax(-50000, 20).total, 0);
+});
+test('消費税の特例の割合: 2026年分まで2割、2027・2028年分は3割、2029年分からは無い', () => {
+  assert.equal(C.vatSpecialRatio(2026), 20);
+  assert.equal(C.vatSpecialRatio(2027), 30);
+  assert.equal(C.vatSpecialRatio(2028), 30);
+  assert.equal(C.vatSpecialRatio(2029), null);
+});
+test('消費税: 税込550万円 → 2割特例10万円・3割特例15万円・簡易課税（第五種）25万円', () => {
+  assert.equal(C.vat(5500000, 20).total, 100000);
+  assert.equal(C.vat(5500000, 30).total, 150000);
+  assert.equal(C.vat(5500000, 50).total, 250000);
+  assert.deepEqual(C.vat(5500000, 30), { base: 5000000, salesTax: 390000, ratio: 30, national: 117000, local: 33000, total: 150000 });
+});

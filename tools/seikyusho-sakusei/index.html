@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>請求書・領収書・見積書の無料作成ツール｜登録不要でPDFに保存</title>
+<meta name="description" content="ブラウザで入力するだけで、請求書・領収書・見積書を作ってPDFに保存・印刷できます。インボイス（適格請求書）の登録番号、10%と8%の税率ごとの消費税、源泉徴収に対応。登録不要・無料。入力した内容はどこにも送信されません。">
+<link rel="canonical" href="https://shosho44.github.io/app-pages/tools/seikyusho-sakusei/">
+<meta property="og:title" content="請求書・領収書・見積書の無料作成ツール｜登録不要でPDFに保存">
+<meta property="og:description" content="入力するだけで、インボイス対応の請求書・領収書・見積書をPDFに。登録不要・無料。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../tools.css">
+<style>
+.form input[type="text"], .form textarea { font: inherit; font-size: 16px; font-weight: 500; width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--line); background: #FBFCFD; color: var(--ink); }
+.form textarea { min-height: 76px; line-height: 1.6; resize: vertical; }
+.form textarea:focus, .form select:focus { outline: 3px solid #9DBBE0; outline-offset: 1px; }
+.form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.form .name { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.form select { font: inherit; font-size: 15px; padding: 10px 8px; border-radius: 10px; border: 1.5px solid var(--line); background: #FBFCFD; color: var(--ink); }
+.item { border: 1px solid var(--line); border-radius: 12px; padding: 10px; margin: 8px 0; }
+.item .grid { display: grid; grid-template-columns: 1fr 1.4fr auto auto; gap: 8px; align-items: center; margin-top: 8px; }
+.item .del { font: inherit; border: 0; background: none; color: var(--accent); font-size: 13px; font-weight: 600; cursor: pointer; padding: 8px 4px; }
+.check { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; }
+.check input { width: 20px; height: 20px; margin-top: 3px; }
+.print { font: inherit; font-size: 16px; font-weight: 800; border: 0; border-radius: 999px; padding: 14px 24px; cursor: pointer; background: var(--primary); color: #fff; width: 100%; }
+.print:focus-visible { outline: 3px solid #9DBBE0; outline-offset: 2px; }
+/* 書類の見た目（画面と印刷で同じ） */
+#sheet { background: #fff; color: #111; border: 1px solid var(--line); border-radius: 6px; padding: 28px 22px; font-size: 13px; line-height: 1.7; overflow-x: auto; }
+#sheet .ttl { text-align: center; font-size: 22px; letter-spacing: .5em; font-weight: 700; margin: 0 0 18px; padding-left: .5em; }
+#sheet .top { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+#sheet .to { font-size: 17px; font-weight: 700; border-bottom: 1px solid #111; padding-bottom: 2px; min-width: 200px; }
+#sheet .from { text-align: left; white-space: pre-wrap; font-size: 12px; }
+#sheet .from b { font-size: 14px; }
+#sheet .meta { text-align: right; font-size: 12px; margin-bottom: 8px; }
+#sheet .amount { margin: 18px 0 14px; display: flex; align-items: baseline; gap: 14px; border-bottom: 2px solid #111; padding-bottom: 4px; max-width: 360px; }
+#sheet .amount span { font-size: 13px; }
+#sheet .amount b { font-size: 24px; font-variant-numeric: tabular-nums; margin-left: auto; }
+#sheet table { font-size: 12px; min-width: 460px; }
+#sheet th { background: #F1F3F6; color: #111; border: 1px solid #C9CED6; text-align: center; }
+#sheet td { border: 1px solid #C9CED6; }
+#sheet .sum { margin: 10px 0 0 auto; width: 280px; max-width: 100%; }
+#sheet .sum div { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; border-bottom: 1px solid #E3E6EB; font-variant-numeric: tabular-nums; }
+#sheet .sum .total { font-weight: 700; border-bottom: 2px solid #111; }
+#sheet .box { margin-top: 16px; white-space: pre-wrap; font-size: 12px; }
+#sheet .box b { display: block; font-size: 12px; }
+@media (max-width: 480px) { .form .two { grid-template-columns: 1fr; } .item .grid { grid-template-columns: 1fr 1fr; } }
+@media print {
+  @page { size: A4; margin: 16mm 14mm; }
+  body { background: #fff; }
+  .wrap { max-width: none; padding: 0; }
+  .wrap > *:not(#sheet) { display: none !important; }
+  #sheet { border: 0; padding: 0; border-radius: 0; overflow: visible; font-size: 11pt; }
+}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"作った請求書をPDFにするには？","acceptedAnswer":{"@type":"Answer","text":"「印刷・PDFに保存」を押すと、ブラウザの印刷の画面が開きます。iPhone では、印刷の画面の共有ボタンから「ファイルに保存」を選びます。パソコンでは、送信先（プリンター）で「PDFに保存」を選びます。"}},
+{"@type":"Question","name":"入力した内容はどこかに保存・送信されますか？","acceptedAnswer":{"@type":"Answer","text":"送信されません。計算と書類の作成は、すべてお使いのブラウザの中で行います。ページを閉じると、入力した内容は消えます。"}},
+{"@type":"Question","name":"インボイス（適格請求書）として使えますか？","acceptedAnswer":{"@type":"Answer","text":"適格請求書発行事業者の登録番号を入力すると、登録番号、税率ごとに区分した対価の額と適用税率、税率ごとの消費税額が書類に入ります。消費税の端数は、1つの書類につき、税率ごとに1回だけ処理しています。"}}
+]}
+</script>
+</head>
+<body data-cta-head="毎月の請求書は、アプリなら1タップ。" data-cta-body="iPhoneアプリ「サクッと請求書」なら、取引先・品目・振込先を覚えて、毎月の請求書を1タップで作れます。見積書から請求書・領収書への変換、未入金の確認、電子印鑑も。アカウント登録は不要。毎月3通まで無料です。">
+<div class="wrap">
+  <header class="site"><a href="/app-pages/sakutto-invoice/">サクッと請求書</a> › <a href="../">無料ツール</a> › 請求書・領収書の作成</header>
+  <h1>請求書・領収書・見積書の無料作成ツール</h1>
+  <p class="lead">入力するだけで、下に書類ができあがります。「印刷・PDFに保存」で、PDFにして送ったり、紙に印刷したりできます。登録は不要で、入力した内容はどこにも送信されません（ページを閉じると消えます）。</p>
+
+  <div class="card form">
+    <div class="tabs" role="group" aria-label="書類の種類">
+      <button type="button" data-doc="invoice" aria-pressed="true">請求書</button>
+      <button type="button" data-doc="receipt" aria-pressed="false">領収書</button>
+      <button type="button" data-doc="estimate" aria-pressed="false">見積書</button>
+    </div>
+
+    <div class="field">
+      <label for="to">宛先（相手の名前）</label>
+      <div class="name">
+        <input type="text" id="to" autocomplete="off" placeholder="株式会社サンプル">
+        <select id="honor" aria-label="敬称"><option>御中</option><option>様</option></select>
+      </div>
+    </div>
+    <div class="two">
+      <div class="field"><label for="date">発行日</label><input type="text" id="date" autocomplete="off"></div>
+      <div class="field"><label for="no">番号（任意）</label><input type="text" id="no" autocomplete="off" placeholder="2026-001"></div>
+    </div>
+    <div class="field"><label for="subject" id="subjectLabel">件名</label><input type="text" id="subject" autocomplete="off" placeholder="12月分 デザイン制作費"></div>
+
+    <div class="field">
+      <span class="label">明細（単価は税抜）</span>
+      <div id="items"></div>
+      <button type="button" class="btn" id="add">＋ 行を追加</button>
+    </div>
+
+    <div class="field" id="whField">
+      <label class="check"><input type="checkbox" id="wh"><span>源泉徴収税を差し引く（原稿料・デザイン料・講演料など。税抜の金額の10.21%、100万円を超える部分は20.42%）</span></label>
+    </div>
+
+    <div class="field"><label for="from">自分の名前（屋号・氏名）</label><input type="text" id="from" autocomplete="off" placeholder="山田デザイン事務所 山田太郎"></div>
+    <div class="field"><label for="addr">住所・電話・メール（任意）</label><textarea id="addr" placeholder="〒100-0000 東京都千代田区…&#10;03-0000-0000"></textarea></div>
+    <div class="field">
+      <label for="reg">インボイスの登録番号（登録している方だけ）</label>
+      <input type="text" id="reg" autocomplete="off" inputmode="text" placeholder="T1234567890123">
+      <div class="hint" id="regHint">T と13桁の数字です。登録していない方は、空のままにします。</div>
+    </div>
+
+    <div id="invoiceOnly">
+      <div class="field"><label for="due">お支払期限</label><input type="text" id="due" autocomplete="off" placeholder="2027年1月31日"></div>
+      <div class="field"><label for="bank">お振込先</label><textarea id="bank" placeholder="◯◯銀行 ◯◯支店 普通 1234567&#10;ヤマダ タロウ"></textarea></div>
+    </div>
+    <div id="estimateOnly" hidden>
+      <div class="field"><label for="valid">見積の有効期限</label><input type="text" id="valid" autocomplete="off" placeholder="発行日から30日"></div>
+    </div>
+    <div class="field"><label for="memo">備考（任意）</label><textarea id="memo"></textarea></div>
+
+    <button type="button" class="print" id="print">印刷・PDFに保存</button>
+    <div class="warn" id="warn" hidden></div>
+    <p class="note">iPhone では、印刷の画面の共有ボタンから「ファイルに保存」を選ぶと PDF になります（共有ボタンが見当たらないときは、プレビューを2本の指で広げると出ます）。パソコンでは、送信先で「PDFに保存」を選びます。</p>
+  </div>
+
+  <h2>できあがり</h2>
+  <div id="sheet" aria-live="polite"></div>
+
+  <h2>このツールの計算</h2>
+  <ul>
+    <li>消費税は、税率（10%・8%）ごとに税抜の金額を合計してから、1円未満を切り捨てます。インボイスでは、消費税の端数の処理は、1つの書類につき、税率ごとに1回と決められています。行ごとに端数を処理して合計する方法は認められていません。切り捨て・四捨五入・切り上げのどれにするかは自由で、このツールは切り捨てです。くわしくは<a href="../invoice-tax/">インボイスの消費税・端数処理 計算ツール</a>へ。</li>
+    <li>源泉徴収税は、税抜の金額の合計に 10.21%（100万円を超える部分は 20.42%）を掛け、1円未満を切り捨てます。報酬と消費税を分けて書いた請求書では、税抜の報酬の額を対象にしてよいとされています。くわしくは<a href="../gensen/">源泉徴収税の計算ツール</a>へ。</li>
+    <li>書き方や、書いておく項目は、<a href="../seikyusho-kakikata/">請求書の書き方（インボイス対応）</a>にまとめています。</li>
+  </ul>
+
+  <h2>よくある質問</h2>
+  <h3>入力した内容は保存されますか？</h3>
+  <p>保存も送信もされません。計算と書類の作成は、すべてお使いのブラウザの中で行います。ページを閉じると、入力した内容は消えます。取引先や品目を覚えさせたい、毎月同じ請求書を出したい、という場合は、下のアプリが向いています。</p>
+  <h3>インボイス（適格請求書）として使えますか？</h3>
+  <p>登録番号を入力すると、登録番号、税率ごとに区分して合計した金額と適用税率、税率ごとの消費税額が書類に入ります。あわせて、自分の名前、取引の日付（発行日や件名）、取引の内容（明細）、相手の名前が入っているかを確かめてください。8%（軽減税率）の行には「※」が付き、軽減税率の対象であることが書類に示されます。</p>
+  <h3>登録番号を持っていない場合（免税事業者）は？</h3>
+  <p>登録番号の欄を空のままにすれば、登録番号の無い請求書・領収書になります。</p>
+  <h3>印鑑は必要ですか？</h3>
+  <p>請求書や領収書に印鑑を押すことは、インボイスの記載事項には含まれていません。取引先から求められた場合は、印刷してから押すか、下のアプリの電子印鑑をお使いください。</p>
+
+  <h3>領収書に収入印紙は必要ですか？</h3>
+  <p>紙で渡す領収書（売上代金の受取書）は、金額が5万円未満なら非課税、5万円以上100万円以下なら200円の収入印紙が必要です（100万円を超えると、金額に応じて増えます）。消費税の額を分けて書いてあるときは、消費税を含めない金額で判定します。ただし、免税事業者の方は、消費税を分けて書いても、その額を含めた金額で判定します。</p>
+  <p>PDF やメールで送る領収書については、国税庁の解説に、請求書や領収書を電子メールなどで送る場合は、文書が交付されないので印紙税の課税の原因は生じない、とあります。送ったあとに、紙の現物も渡す場合は、課税の対象になります。</p>
+  <h3>8%（軽減税率）は、いつまで同じですか？</h3>
+  <p>国税庁は、2027年4月1日から2029年3月31日までの2年間、飲食料品の譲渡について消費税率が引き下げられる、と案内しています。その期間の飲食料品の書類は、このツールの「8%（軽減）」では作れません。</p>
+
+  <h2>参考にした情報</h2>
+  <ul class="note">
+    <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6625.htm" rel="noopener">国税庁 タックスアンサー No.6625 適格請求書等の記載事項</a></li>
+    <li><a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/57.pdf" rel="noopener">国税庁 インボイスQ&amp;A 問57（消費税額等の端数処理）</a></li>
+    <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/inshi/7105.htm" rel="noopener">国税庁 タックスアンサー No.7105 金銭又は有価証券の受取書、領収書</a>・<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/inshi/7124.htm" rel="noopener">No.7124 消費税等の額が区分記載された契約書等の記載金額</a></li>
+    <li><a href="https://www.nta.go.jp/about/organization/fukuoka/bunshokaito/inshi_sonota/081024/02.htm" rel="noopener">福岡国税局 文書回答事例（電子メールなどで送る請求書・領収書と印紙税）</a></li>
+    <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6929.htm" rel="noopener">国税庁 タックスアンサー No.6929 消費税等と源泉所得税および復興特別所得税</a></li>
+    <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2795.htm" rel="noopener">国税庁 タックスアンサー No.2795 原稿料や講演料等を支払ったとき</a></li>
+  </ul>
+  <p class="note">2026年12月時点の情報（国税庁のタックスアンサーは、令和8年4月1日現在の法令等）をもとに作成しています。</p>
+
+  <div id="cta"></div>
+  <footer id="foot"></footer>
+</div>
+<script src="../calc.js"></script>
+<script src="../site.js"></script>
+<script>
+(function () {
+  'use strict';
+  var C = window.TaxCalc;
+  var $ = function (id) { return document.getElementById(id); };
+  var DOCS = {
+    invoice: { title: '請求書', amount: 'ご請求金額', lead: '下記のとおり、ご請求申し上げます。', subject: '件名' },
+    receipt: { title: '領収書', amount: '領収金額', lead: '下記の金額を、正に領収いたしました。', subject: '但し書き（何の代金か）' },
+    estimate: { title: '見積書', amount: 'お見積金額', lead: '下記のとおり、お見積り申し上げます。', subject: '件名' },
+  };
+  var doc = 'invoice';
+  var items = [{ name: '', qty: '1', price: '', rate: 10 }];
+
+  var now = new Date();
+  $('date').value = now.getFullYear() + '年' + (now.getMonth() + 1) + '月' + now.getDate() + '日';
+
+  function el(tag, attrs, text) {
+    var e = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  var num = function (n) { return Math.round(n).toLocaleString('ja-JP'); };
+
+  // 明細の入力欄を作り直す（行の追加・削除のとき）
+  function build() {
+    var box = $('items');
+    box.textContent = '';
+    items.forEach(function (it, i) {
+      var row = el('div', { class: 'item' });
+      var name = el('input', { type: 'text', 'aria-label': '品目 ' + (i + 1), placeholder: '品目（例: ロゴデザイン）', autocomplete: 'off' });
+      name.value = it.name;
+      name.addEventListener('input', function () { it.name = name.value; render(); });
+      row.appendChild(name);
+      var grid = el('div', { class: 'grid' });
+      var qty = el('input', { type: 'text', 'aria-label': '数量 ' + (i + 1), placeholder: '数量', inputmode: 'decimal', autocomplete: 'off' });
+      qty.value = it.qty;
+      qty.addEventListener('input', function () { it.qty = qty.value; render(); });
+      var price = el('input', { type: 'text', 'aria-label': '単価 ' + (i + 1), placeholder: '単価（税抜）', inputmode: 'numeric', autocomplete: 'off' });
+      price.value = it.price;
+      price.addEventListener('input', function () { it.price = price.value; render(); });
+      var rate = el('select', { 'aria-label': '税率 ' + (i + 1) });
+      [[10, '10%'], [8, '8%（軽減）'], [0, '税なし']].forEach(function (r) {
+        var o = el('option', { value: String(r[0]) }, r[1]);
+        if (r[0] === it.rate) o.selected = true;
+        rate.appendChild(o);
+      });
+      rate.addEventListener('change', function () { it.rate = Number(rate.value); render(); });
+      grid.appendChild(qty); grid.appendChild(price); grid.appendChild(rate);
+      if (items.length > 1) {
+        var del = el('button', { type: 'button', class: 'del' }, '削除');
+        del.addEventListener('click', function () { items.splice(i, 1); build(); });
+        grid.appendChild(del);
+      }
+      row.appendChild(grid);
+      box.appendChild(row);
+    });
+    render();
+  }
+
+  function lines() {
+    return items.map(function (it) {
+      var q = C.parseAmount(it.qty), p = C.parseAmount(it.price);
+      var ok = q > 0 && p >= 0;
+      return { name: it.name, qty: it.qty, price: p, rate: it.rate, amount: ok ? Math.floor(q * p) : 0, ok: ok && p > 0 };
+    });
+  }
+
+  function render() {
+    var d = DOCS[doc];
+    $('subjectLabel').textContent = d.subject;
+    $('invoiceOnly').hidden = doc !== 'invoice';
+    $('estimateOnly').hidden = doc !== 'estimate';
+    $('whField').hidden = doc === 'receipt';
+
+    var reg = $('reg').value.trim().replace(/[Ｔｔt]/, 'T').replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xfee0); });
+    var regOk = reg === '' || /^T\d{13}$/.test(reg);
+    $('regHint').textContent = regOk ? 'T と13桁の数字です。登録していない方は、空のままにします。' : '登録番号は、T と13桁の数字です（いま ' + reg.replace(/^T/, '').length + ' 桁）。';
+    $('regHint').style.color = regOk ? '' : 'var(--accent)';
+
+    var ls = lines();
+    var tax = C.invoiceTax(ls.filter(function (l) { return l.ok; }).map(function (l) { return { amount: l.amount, rate: l.rate }; }), false, 'floor');
+    var wh = doc !== 'receipt' && $('wh').checked ? C.withholding(tax.total.net) : 0;
+    var pay = tax.total.gross - wh;
+
+    var s = $('sheet');
+    s.textContent = '';
+    s.appendChild(el('div', { class: 'ttl' }, d.title));
+    var meta = el('div', { class: 'meta' });
+    meta.appendChild(el('div', {}, '発行日: ' + ($('date').value || '—')));
+    if ($('no').value.trim()) meta.appendChild(el('div', {}, '番号: ' + $('no').value.trim()));
+    s.appendChild(meta);
+
+    var top = el('div', { class: 'top' });
+    var left = el('div');
+    left.appendChild(el('div', { class: 'to' }, ($('to').value.trim() || '（宛先）') + ' ' + $('honor').value));
+    left.appendChild(el('p', {}, d.lead));
+    top.appendChild(left);
+    var from = el('div', { class: 'from' });
+    from.appendChild(el('b', {}, $('from').value.trim() || '（自分の名前）'));
+    if ($('addr').value.trim()) from.appendChild(el('div', {}, $('addr').value.trim()));
+    if (reg && regOk) from.appendChild(el('div', {}, '登録番号: ' + reg));
+    top.appendChild(from);
+    s.appendChild(top);
+
+    var amount = el('div', { class: 'amount' });
+    amount.appendChild(el('span', {}, d.amount + (tax.total.tax > 0 ? '（税込）' : '')));
+    amount.appendChild(el('b', {}, '¥' + num(pay) + ' −'));
+    s.appendChild(amount);
+    if ($('subject').value.trim()) s.appendChild(el('div', {}, (doc === 'receipt' ? '但し ' : '件名: ') + $('subject').value.trim() + (doc === 'receipt' ? ' として' : '')));
+
+    var table = el('table');
+    var head = el('tr');
+    [['品目', ''], ['数量', 'num'], ['単価', 'num'], ['金額（税抜）', 'num']].forEach(function (h) { head.appendChild(el('th', h[1] ? { class: h[1] } : {}, h[0])); });
+    var thead = el('thead'); thead.appendChild(head); table.appendChild(thead);
+    var tbody = el('tbody');
+    var reduced = false;
+    ls.forEach(function (l) {
+      if (!l.ok && !l.name) return;
+      if (l.rate === 8) reduced = true;
+      var tr = el('tr');
+      tr.appendChild(el('td', {}, (l.name || '—') + (l.rate === 8 ? ' ※' : '')));
+      tr.appendChild(el('td', { class: 'num' }, l.ok ? l.qty : ''));
+      tr.appendChild(el('td', { class: 'num' }, l.ok ? num(l.price) : ''));
+      tr.appendChild(el('td', { class: 'num' }, l.ok ? num(l.amount) : ''));
+      tbody.appendChild(tr);
+    });
+    if (!tbody.children.length) {
+      var empty = el('tr');
+      empty.appendChild(el('td', { colspan: '4' }, '明細を入力すると、ここに入ります。'));
+      tbody.appendChild(empty);
+    }
+    table.appendChild(tbody);
+    var tw = el('div', { style: 'margin-top:14px;overflow-x:auto' });
+    tw.appendChild(table);
+    s.appendChild(tw);
+    if (reduced) s.appendChild(el('div', { style: 'font-size:11px;margin-top:4px' }, '※ は軽減税率（8%）の対象'));
+
+    var sum = el('div', { class: 'sum' });
+    var sumRow = function (label, value, cls) {
+      var r = el('div', cls ? { class: cls } : {});
+      r.appendChild(el('span', {}, label));
+      r.appendChild(el('span', {}, value));
+      sum.appendChild(r);
+    };
+    sumRow('小計（税抜）', '¥' + num(tax.total.net));
+    tax.rows.forEach(function (r) {
+      if (r.rate === 0) return sumRow('税なしの金額', '¥' + num(r.net));
+      sumRow(r.rate + '%対象 ¥' + num(r.net) + ' の消費税', '¥' + num(r.tax));
+    });
+    sumRow('合計（税込）', '¥' + num(tax.total.gross), wh ? '' : 'total');
+    if (wh) {
+      sumRow('源泉徴収税額', '−¥' + num(wh));
+      sumRow('差引ご請求額', '¥' + num(pay), 'total');
+    }
+    s.appendChild(sum);
+
+    var box = function (label, id) {
+      var v = $(id).value.trim();
+      if (!v) return;
+      var b = el('div', { class: 'box' });
+      b.appendChild(el('b', {}, label));
+      b.appendChild(document.createTextNode(v));
+      s.appendChild(b);
+    };
+    if (doc === 'invoice') { box('お支払期限', 'due'); box('お振込先', 'bank'); }
+    if (doc === 'estimate') box('有効期限', 'valid');
+    box('備考', 'memo');
+    $('warn').hidden = true;
+  }
+
+  document.querySelectorAll('[data-doc]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      doc = b.getAttribute('data-doc');
+      document.querySelectorAll('[data-doc]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      render();
+    });
+  });
+  ['to', 'honor', 'date', 'no', 'subject', 'from', 'addr', 'reg', 'due', 'bank', 'valid', 'memo', 'wh'].forEach(function (id) {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+  $('add').addEventListener('click', function () {
+    items.push({ name: '', qty: '1', price: '', rate: 10 });
+    build();
+    var rows = document.querySelectorAll('.item');
+    rows[rows.length - 1].querySelector('input').focus();
+  });
+  $('print').addEventListener('click', function () {
+    var missing = [];
+    if (!$('to').value.trim()) missing.push('宛先');
+    if (!$('from').value.trim()) missing.push('自分の名前');
+    if (!lines().some(function (l) { return l.ok; })) missing.push('明細（数量と単価）');
+    if (missing.length) {
+      $('warn').hidden = false;
+      $('warn').textContent = 'まだ入っていない項目があります: ' + missing.join('、') + '。入れてから、もう一度押してください。';
+      return;
+    }
+    window.print();
+  });
+  build();
+})();
+</script>
+</body>
+</html>

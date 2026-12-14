@@ -161,6 +161,78 @@ await page.locator('#cost').fill('450000');
 await shot('tools-genka-shokyaku');
 step('減価償却: 月割り・仕事の割合・1円を残す・耐用年数の入力・10万円未満');
 
+// 請求書・領収書の作成
+await page.goto(`${base}/tools/seikyusho-sakusei/`);
+await page.getByRole('button', { name: '印刷・PDFに保存' }).click();
+if (!(await text('warn')).includes('宛先')) throw new Error('足りない項目の案内が出ない');
+await page.locator('#to').fill('株式会社サンプル');
+await page.locator('#from').fill('山田デザイン事務所');
+await page.locator('#reg').fill('T123');
+if (!(await text('regHint')).includes('3 桁')) throw new Error('登録番号の桁数の案内が出ない');
+await page.locator('#reg').fill('T1234567890123');
+await page.getByLabel('品目 1').fill('ロゴデザイン');
+await page.getByLabel('単価 1').fill('100,000');
+if (!(await page.getByLabel('単価 1').evaluate((e) => e === document.activeElement))) throw new Error('入力中にカーソルが外れる');
+await page.getByRole('button', { name: '＋ 行を追加' }).click();
+await page.getByLabel('品目 2').fill('お茶');
+await page.getByLabel('数量 2').fill('3');
+await page.getByLabel('単価 2').fill('333');
+await page.getByLabel('税率 2').selectOption('8');
+let sheet = await text('sheet');
+for (const want of ['請 求 書'.replace(/ /g, ''), '株式会社サンプル 御中', '登録番号: T1234567890123', '10%対象 ¥100,000 の消費税', '¥10,000', '8%対象 ¥999 の消費税', '¥79', '¥111,078', 'お茶 ※', '※ は軽減税率（8%）の対象']) {
+  if (!sheet.includes(want)) throw new Error(`請求書に「${want}」が無い:\n${sheet}`);
+}
+step('請求書の作成: 登録番号・税率ごとの消費税（10%と8%）・合計');
+await page.locator('#wh').check();
+sheet = await text('sheet');
+if (!sheet.includes('−¥10,311') || !sheet.includes('¥100,767')) throw new Error(`源泉徴収（100,999円 × 10.21% = 10,311円）と差引が違う:\n${sheet}`);
+step('請求書の作成: 源泉徴収と差引ご請求額');
+await page.getByRole('button', { name: '領収書', exact: true }).click();
+sheet = await text('sheet');
+if (!sheet.includes('正に領収いたしました') || sheet.includes('源泉徴収税額')) throw new Error('領収書に切り替わらない');
+if (await page.locator('#bank').isVisible()) throw new Error('領収書では振込先を隠す');
+await shot('tools-seikyusho-sakusei');
+await page.getByText('毎月の請求書は、アプリなら1タップ。').waitFor();
+step('請求書の作成: 領収書への切り替えと、アプリの案内');
+
+// 副業の確定申告の判定と税金
+await page.goto(`${base}/tools/fukugyo-zeikin/`);
+await eq('rProfit', '¥450,000');
+await eq('rIncome', '-¥45,945');
+await eq('rResident', '-¥45,000');
+await eq('rLeft', '¥359,055');
+if (!(await text('verdict')).includes('確定申告が必要です')) throw new Error('20万円を超えたときの判定が出ない');
+await page.locator('#cost').fill('450,000');
+if (!(await text('verdict')).includes('20万円以下')) throw new Error('20万円以下の判定が出ない');
+if (!(await text('verdict')).includes('あと ¥50,000')) throw new Error('20万円までの残りが出ない');
+await page.getByRole('button', { name: /680〜1,100万円/ }).click();
+await eq('rIncome', '-¥30,630');
+await page.locator('#sales').fill('あいう');
+await eq('rLeft', '—');
+await page.locator('#sales').fill('600000');
+await shot('tools-fukugyo-zeikin');
+await page.getByText('20万円を超えそうか、いつでも確かめられます。').waitFor();
+step('副業の税金: 20万円の判定・税率の切り替え・不正な入力');
+
+// 消費税の特例
+await page.goto(`${base}/tools/shohizei-tokurei/`);
+await eq('r2', '¥100,000');
+await eq('rs', '¥250,000');
+if (!(await text('r3')).includes('2027年分から')) throw new Error('2026年分では3割特例が使えない');
+await page.getByRole('button', { name: '2027年分' }).click();
+await eq('r3', '¥150,000');
+if (!(await text('r2')).includes('2026年分で終わり')) throw new Error('2027年分では2割特例が使えない');
+if (!(await page.locator('tr.best').innerText()).includes('3割特例')) throw new Error('いちばん少ない方法の印が違う');
+await page.locator('#kind').selectOption('90');
+await eq('rs', '¥50,000');
+if (!(await page.locator('tr.best').innerText()).includes('簡易課税')) throw new Error('卸売では簡易課税がいちばん少ない');
+await page.getByRole('button', { name: '2029年分' }).click();
+if ((await page.locator('tr.best').count()) !== 0) throw new Error('1つしか無いときは印を付けない');
+await page.locator('#sales').fill('12,000,000');
+await page.locator('#warn:not([hidden])').waitFor();
+await shot('tools-shohizei-tokurei');
+step('消費税: 年ごとの特例・事業の種類・いちばん少ない方法');
+
 // サポートページからの導線
 await page.goto(`${base}/sakutto-invoice/`);
 await page.getByRole('link', { name: '源泉徴収税の計算ツール' }).click();

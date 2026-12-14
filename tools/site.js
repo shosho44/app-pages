@@ -15,6 +15,9 @@
     HEAD = '毎月の按分を、記録するだけで自動に。';
     BODY = 'iPhoneアプリ「サクッと帳簿」なら、科目ごとに「仕事で使った割合」を一度決めておくだけで、家賃や電気代を記録するたびに仕事の分だけを経費に集計します。確定申告の書類に書き写す画面つき。アカウント登録は不要。毎月30件まで無料です。';
   }
+  // ページごとに、案内の見出しと文を変えられる（<body data-cta-head="…" data-cta-body="…">）
+  HEAD = document.body.getAttribute('data-cta-head') || HEAD;
+  BODY = document.body.getAttribute('data-cta-body') || BODY;
 
   var cta = document.getElementById('cta');
   if (cta) {

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>副業の確定申告は必要？ 20万円の判定と税金の計算ツール</title>
+<meta name="description" content="会社員の副業で、確定申告が必要かどうか（20万円を超えるか）を判定し、副業の利益にかかる所得税と住民税の目安を計算します。売上と経費を入れるだけ。登録不要・無料。">
+<link rel="canonical" href="https://shosho44.github.io/app-pages/tools/fukugyo-zeikin/">
+<meta property="og:title" content="副業の確定申告は必要？ 20万円の判定と税金の計算ツール">
+<meta property="og:description" content="副業の売上と経費を入れると、確定申告が必要かどうかと、所得税・住民税の目安が分かります。登録不要・無料。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../tools.css">
+<style>
+.verdict { border-radius: 12px; padding: 12px 14px; font-weight: 700; margin-top: 16px; line-height: 1.6; }
+.verdict.need { background: #FDF1E3; color: #8A4B06; }
+.verdict.free { background: #E6F4EC; color: #17603F; }
+.verdict small { display: block; font-weight: 500; font-size: 13px; margin-top: 4px; }
+.seg button small { display: block; font-size: 11px; font-weight: 500; opacity: .8; }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"副業の「20万円」は、売上ですか、利益ですか？","acceptedAnswer":{"@type":"Answer","text":"利益（所得）です。副業の売上から、その売上を得るためにかかった経費を引いた金額で判定します。"}},
+{"@type":"Question","name":"副業の利益が20万円以下なら、何もしなくていいですか？","acceptedAnswer":{"@type":"Answer","text":"所得税の確定申告は不要になる場合があります。ただし、所得税の確定申告が必要ない場合でも、住民税の申告が必要な場合があります。お住まいの市区町村の窓口で確かめてください。"}},
+{"@type":"Question","name":"副業の税金は、いくらくらいですか？","acceptedAnswer":{"@type":"Answer","text":"目安は、副業の利益 ×（本業の給料にかかっている所得税の税率 × 1.021 ＋ 住民税の所得割10%）です。所得税の税率が10%の人なら、利益の約20%です。"}}
+]}
+</script>
+</head>
+<body data-app="chobo" data-cta-head="20万円を超えそうか、いつでも確かめられます。" data-cta-body="iPhoneアプリ「サクッと帳簿」なら、副業の売上と経費を、金額と種類を選ぶだけで記録。その年の利益と、税金の目安がいつでも見られます。確定申告の書類に書き写す画面つき。アカウント登録は不要。毎月30件まで無料です。">
+<div class="wrap">
+  <header class="site"><a href="/app-pages/sakutto-chobo/">サクッと帳簿</a> › <a href="../">無料ツール</a> › 副業の確定申告の判定と税金</header>
+  <h1>副業の確定申告は必要？ 20万円の判定と税金の計算</h1>
+  <p class="lead">会社員の方の副業について、1年間の売上と経費から、確定申告が必要かどうかの目安と、副業の利益にかかる税金のおおよその額を出します。入力した数字はどこにも送信されません。</p>
+
+  <div class="card">
+    <div class="field">
+      <label for="sales">副業の1年間の売上（入ってきたお金の合計）</label>
+      <input type="text" id="sales" inputmode="numeric" autocomplete="off" value="600000">
+    </div>
+    <div class="field">
+      <label for="cost">副業の1年間の経費（仕事のために使ったお金の合計）</label>
+      <input type="text" id="cost" inputmode="numeric" autocomplete="off" value="150000">
+      <div class="hint">自宅の家賃や通信費のうち仕事の分は、<a href="../kaji-anbun/">家事按分の計算ツール</a>で出せます。</div>
+    </div>
+    <div class="field">
+      <span class="label">本業（会社）の年収に近いもの</span>
+      <div class="seg" role="group" aria-label="本業の年収">
+        <button type="button" data-rate="5" aria-pressed="false">〜480万円<small>税率 5%</small></button>
+        <button type="button" data-rate="10" aria-pressed="true">480〜680万円<small>税率 10%</small></button>
+        <button type="button" data-rate="20" aria-pressed="false">680〜1,100万円<small>税率 20%</small></button>
+        <button type="button" data-rate="23" aria-pressed="false">1,100〜1,300万円<small>税率 23%</small></button>
+        <button type="button" data-rate="33" aria-pressed="false">1,300万円〜<small>税率 33%</small></button>
+      </div>
+      <div class="hint">年収と税率の対応は、扶養なし、社会保険料を年収の約15%、ほかの控除は基礎控除だけとして計算した目安です。正確な税率は、源泉徴収票の「給与所得控除後の金額」から「所得控除の額の合計額」を引いた額で決まります（195万円未満は5%、330万円未満は10%、695万円未満は20%、900万円未満は23%、1,800万円未満は33%）。</div>
+    </div>
+
+    <div class="verdict" id="verdict" aria-live="polite"></div>
+
+    <div class="result" aria-live="polite">
+      <dl>
+        <div class="row"><dt>副業の利益（売上 − 経費）</dt><dd id="rProfit">—</dd></div>
+        <div class="row minus"><dt>所得税（復興特別所得税を含む）</dt><dd id="rIncome">—</dd></div>
+        <div class="row minus"><dt>住民税</dt><dd id="rResident">—</dd></div>
+        <div class="row"><dt>税金の合計の目安</dt><dd id="rTotal">—</dd></div>
+        <div class="row big"><dt>税金を引いて残る額の目安</dt><dd id="rLeft">—</dd></div>
+      </dl>
+      <div class="formula" id="formula"></div>
+    </div>
+  </div>
+
+  <h2>「20万円」の決まり</h2>
+  <p>給料を1か所から受けていて、その給料の全部が源泉徴収の対象になっている会社員の方は、<b>給与所得と退職所得を除いた所得の合計が20万円を超える</b>と、確定申告が必要です。20万円以下であれば、所得税の確定申告をしなくてよいとされています。ここでいう所得は、売上そのものではなく、売上から経費を引いた利益です。</p>
+  <p>次の点に注意してください。</p>
+  <ul>
+    <li><b>住民税の申告が必要な場合があります。</b>国税庁は「所得税等の確定申告が必要ない場合であっても、住民税の申告が必要な場合があります」と案内しています。お住まいの市区町村の窓口で確かめてください。</li>
+    <li><b>ほかの理由で確定申告をするときは、副業の利益も一緒に申告します。</b>20万円の決まりは、確定申告が要らない場合を決めたものです。医療費控除を受けるための申告などをする場合は、20万円以下の所得もあわせて申告する必要があります。</li>
+    <li>給料の年間の収入が2,000万円を超える方は、確定申告が必要です。給料を2か所以上から受けている方は、年末調整されなかった給料の収入と、ほかの所得との合計が20万円を超えると必要になります。</li>
+    <li>副業の売上から源泉徴収されている方は、利益が20万円以下でも、確定申告をすると税金が戻ることがあります。</li>
+  </ul>
+
+  <h2>税金の計算のしかた</h2>
+  <p>副業の利益は、本業の給料の所得に上乗せされます。そのため、副業の利益にかかる所得税は、本業の給料にかかっている税率で計算すると、おおよその額が分かります。</p>
+  <div class="card scroll">
+    <table>
+      <thead><tr><th>税金</th><th>目安の計算</th></tr></thead>
+      <tbody>
+        <tr><td>所得税</td><td>副業の利益 × 本業の所得税の税率 × 1.021（復興特別所得税を含む）</td></tr>
+        <tr><td>住民税</td><td>副業の利益 × 10%（所得割の税率。道府県民税4%・市町村民税6%）</td></tr>
+      </tbody>
+    </table>
+    <p class="note">1.021 は、所得税に復興特別所得税（所得税額の2.1%）を足すための数字です。2027年分（令和9年分）からは防衛特別所得税が加わりますが、国税庁の説明では、復興特別所得税と合わせた税率は変わりません。副業の利益を足すことで税率の区分が上がる場合は、実際の所得税はこの目安より多くなります。青色申告の特別控除、ふるさと納税などの控除は、計算に入れていません。</p>
+  </div>
+
+  <h2>よくある質問</h2>
+  <h3>「20万円」は、売上ですか、利益ですか？</h3>
+  <p>利益（所得）です。売上が50万円でも、経費が35万円かかっていれば、利益は15万円で、20万円以下になります。経費にできるのは、その売上を得るために直接かかった費用です。レシートや領収書を残して、1年分を合計できるようにしておきます。</p>
+  <h3>赤字の場合は？</h3>
+  <p>このツールでは、利益を0円として表示します。赤字の扱いは、副業の所得の種類（事業所得か雑所得か）によって変わるので、税務署か税理士に確かめてください。</p>
+  <h3>いつまでに申告しますか？</h3>
+  <p>2026年分（令和8年分）の所得税の確定申告の受付は、2027年2月16日から3月15日までです。</p>
+  <h3>毎月の記録はどう付ければいいですか？</h3>
+  <p>入ってきたお金と、仕事のために使ったお金を、日付・金額・内容が分かるように残します。年末にまとめて集計するより、その場で記録しておくほうが、20万円を超えそうかを途中で確かめられます。</p>
+
+  <h2>参考にした情報</h2>
+  <ul class="note">
+    <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1900.htm" rel="noopener">国税庁 タックスアンサー No.1900 給与所得者で確定申告が必要な人</a></li>
+    <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1900_qa.htm" rel="noopener">国税庁 タックスアンサー No.1900 の Q&amp;A（20万円以下の所得と還付申告）</a></li>
+    <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm" rel="noopener">国税庁 タックスアンサー No.2260 所得税の税率</a></li>
+    <li><a href="https://www.nta.go.jp/taxes/shiraberu/shinkoku/tokushu/shinkoku-nagare/shinkoku-nagare.htm" rel="noopener">国税庁 確定申告特集（住民税の申告についての案内）</a></li>
+    <li><a href="https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/150790_06.html" rel="noopener">総務省 個人住民税</a></li>
+  </ul>
+  <p class="note">2026年12月時点の情報（国税庁のページは、令和8年4月1日現在の法令等）をもとに作成しています。</p>
+
+  <div id="cta"></div>
+  <footer id="foot"></footer>
+</div>
+<script src="../calc.js"></script>
+<script src="../site.js"></script>
+<script>
+(function () {
+  'use strict';
+  var C = window.TaxCalc;
+  var $ = function (id) { return document.getElementById(id); };
+  var rate = 10;
+  document.querySelectorAll('[data-rate]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      rate = Number(b.getAttribute('data-rate'));
+      document.querySelectorAll('[data-rate]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      render();
+    });
+  });
+  $('sales').addEventListener('input', render);
+  $('cost').addEventListener('input', render);
+
+  function render() {
+    var sales = C.parseAmount($('sales').value);
+    var cost = $('cost').value.trim() === '' ? 0 : C.parseAmount($('cost').value);
+    var v = $('verdict');
+    if (!(sales >= 0) || !(cost >= 0) || sales > 1e11 || cost > 1e11) {
+      ['rProfit', 'rIncome', 'rResident', 'rTotal', 'rLeft'].forEach(function (id) { $(id).textContent = '—'; });
+      v.className = 'verdict';
+      v.textContent = '';
+      $('formula').textContent = '売上と経費を、数字で入力してください。';
+      return;
+    }
+    var r = C.sideTax(sales - cost, rate);
+    $('rProfit').textContent = C.yen(r.profit);
+    $('rIncome').textContent = '-' + C.yen(r.incomeTax);
+    $('rResident').textContent = '-' + C.yen(r.residentTax);
+    $('rTotal').textContent = C.yen(r.total);
+    $('rLeft').textContent = C.yen(r.left);
+    v.textContent = '';
+    if (r.over) {
+      v.className = 'verdict need';
+      v.appendChild(document.createTextNode('利益が20万円を超えています。確定申告が必要です。'));
+      var s1 = document.createElement('small');
+      s1.textContent = '20万円を ' + C.yen(r.profit - 200000) + ' 超えています。';
+      v.appendChild(s1);
+    } else {
+      v.className = 'verdict free';
+      v.appendChild(document.createTextNode('利益は20万円以下です。所得税の確定申告は、しなくてよい場合があります。'));
+      var s2 = document.createElement('small');
+      s2.textContent = '住民税の申告が必要な場合があります（市区町村に確かめてください）。下の所得税は、確定申告をした場合の目安です。' + (r.profit > 0 ? 'あと ' + C.yen(200000 - r.profit) + ' で20万円です。' : '');
+      v.appendChild(s2);
+    }
+    $('formula').textContent = '所得税 ＝ ' + C.yen(r.profit) + ' × ' + rate + '% × 1.021 ＝ ' + C.yen(r.incomeTax) + '、住民税 ＝ ' + C.yen(r.profit) + ' × 10% ＝ ' + C.yen(r.residentTax) + '（どちらも1円未満切り捨て）';
+  }
+  render();
+})();
+</script>
+</body>
+</html>

@@ -168,5 +168,38 @@
     });
   }
 
-  return { straightRate: straightRate, specialLimit: specialLimit, assetOptions: assetOptions, depreciation: depreciation, lumpSum: lumpSum, ratioOf: ratioOf, anbun: anbun, parseAmount: parseAmount, yen: yen, withholding: withholding, fromNet: fromNet, netFromGross: netFromGross, fromPayable: fromPayable, invoiceTax: invoiceTax };
+  /**
+   * 会社員の副業の利益にかかる税金の目安。本業の給料に上乗せされる分として、利益 × 税率で計算する。
+   * rate は、本業の給料にかかっている所得税の税率（5・10・20・23・33・40・45）。
+   * 所得税は復興特別所得税（2.1%）込み。住民税は所得割の 10%。どちらも1円未満切り捨て
+   */
+  function sideTax(profit, rate) {
+    var p = Math.max(0, Math.floor(profit));
+    var incomeTax = Math.floor((p * rate * 1021) / 100000);
+    var residentTax = Math.floor(p / 10);
+    return { profit: p, over: p > 200000, incomeTax: incomeTax, residentTax: residentTax, total: incomeTax + residentTax, left: p - incomeTax - residentTax };
+  }
+
+  /** 消費税の特例で納める割合（%）。個人事業者。2割特例は2026年分まで、3割特例は2027・2028年分。使えない年は null */
+  function vatSpecialRatio(year) {
+    if (year >= 2024 && year <= 2026) return 20;
+    if (year === 2027 || year === 2028) return 30;
+    return null;
+  }
+
+  /**
+   * 消費税の納める額の目安。売上はすべて税込・税率10%として計算する。
+   * ratio は、売上にかかる消費税のうち納める割合（%）。簡易課税は 100 − みなし仕入率
+   * 課税標準額は千円未満切り捨て、国税（7.8%）と地方消費税（国税の22/78）は百円未満切り捨て
+   */
+  function vat(sales, ratio) {
+    if (!(sales >= 0) || !(ratio >= 0 && ratio <= 100)) return null;
+    var base = Math.floor((Math.floor(sales) * 100) / 110 / 1000) * 1000;
+    var salesTax = Math.floor((base * 78) / 1000);
+    var national = Math.floor((salesTax * ratio) / 100 / 100) * 100;
+    var local = Math.floor((national * 22) / 78 / 100) * 100;
+    return { base: base, salesTax: salesTax, ratio: ratio, national: national, local: local, total: national + local };
+  }
+
+  return { sideTax: sideTax, vatSpecialRatio: vatSpecialRatio, vat: vat, straightRate: straightRate, specialLimit: specialLimit, assetOptions: assetOptions, depreciation: depreciation, lumpSum: lumpSum, ratioOf: ratioOf, anbun: anbun, parseAmount: parseAmount, yen: yen, withholding: withholding, fromNet: fromNet, netFromGross: netFromGross, fromPayable: fromPayable, invoiceTax: invoiceTax };
 });
