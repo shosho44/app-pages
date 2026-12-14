@@ -194,6 +194,16 @@ if (await page.locator('#bank').isVisible()) throw new Error('領収書では振
 await shot('tools-seikyusho-sakusei');
 await page.getByText('毎月の請求書は、アプリなら1タップ。').waitFor();
 step('請求書の作成: 領収書への切り替えと、アプリの案内');
+await page.getByRole('button', { name: '納品書', exact: true }).click();
+if (!(await text('sheet')).includes('納品いたします')) throw new Error('納品書に切り替わらない');
+step('請求書の作成: 納品書');
+
+// 調べたこと（レビューの分類）
+await page.goto(`${base}/research/chobo-app-reviews/`);
+await page.getByRole('heading', { name: '褒められている点' }).waitFor();
+await page.getByText('この結果をもとに作った、記録のアプリです。').waitFor();
+await shot('research-chobo-app-reviews');
+step('レビューの分類のページ');
 
 // 副業の確定申告の判定と税金
 await page.goto(`${base}/tools/fukugyo-zeikin/`);

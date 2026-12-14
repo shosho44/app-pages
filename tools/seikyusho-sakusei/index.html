@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,">
-<title>請求書・領収書・見積書の無料作成ツール｜登録不要でPDFに保存</title>
-<meta name="description" content="ブラウザで入力するだけで、請求書・領収書・見積書を作ってPDFに保存・印刷できます。インボイス（適格請求書）の登録番号、10%と8%の税率ごとの消費税、源泉徴収に対応。登録不要・無料。入力した内容はどこにも送信されません。">
+<title>請求書・領収書・見積書・納品書の無料作成ツール｜登録不要でPDFに保存</title>
+<meta name="description" content="ブラウザで入力するだけで、請求書・領収書・見積書・納品書を作ってPDFに保存・印刷できます。インボイス（適格請求書）の登録番号、10%と8%の税率ごとの消費税、源泉徴収に対応。登録不要・無料。入力した内容はどこにも送信されません。">
 <link rel="canonical" href="https://shosho44.github.io/app-pages/tools/seikyusho-sakusei/">
 <meta property="og:title" content="請求書・領収書・見積書の無料作成ツール｜登録不要でPDFに保存">
 <meta property="og:description" content="入力するだけで、インボイス対応の請求書・領収書・見積書をPDFに。登録不要・無料。">
@@ -64,7 +64,7 @@
 <body data-cta-head="毎月の請求書は、アプリなら1タップ。" data-cta-body="iPhoneアプリ「サクッと請求書」なら、取引先・品目・振込先を覚えて、毎月の請求書を1タップで作れます。見積書から請求書・領収書への変換、未入金の確認、電子印鑑も。アカウント登録は不要。毎月3通まで無料です。">
 <div class="wrap">
   <header class="site"><a href="/app-pages/sakutto-invoice/">サクッと請求書</a> › <a href="../">無料ツール</a> › 請求書・領収書の作成</header>
-  <h1>請求書・領収書・見積書の無料作成ツール</h1>
+  <h1>請求書・領収書・見積書・納品書の無料作成ツール</h1>
   <p class="lead">入力するだけで、下に書類ができあがります。「印刷・PDFに保存」で、PDFにして送ったり、紙に印刷したりできます。登録は不要で、入力した内容はどこにも送信されません（ページを閉じると消えます）。</p>
 
   <div class="card form">
@@ -72,6 +72,7 @@
       <button type="button" data-doc="invoice" aria-pressed="true">請求書</button>
       <button type="button" data-doc="receipt" aria-pressed="false">領収書</button>
       <button type="button" data-doc="estimate" aria-pressed="false">見積書</button>
+      <button type="button" data-doc="delivery" aria-pressed="false">納品書</button>
     </div>
 
     <div class="field">
@@ -170,6 +171,7 @@
     invoice: { title: '請求書', amount: 'ご請求金額', lead: '下記のとおり、ご請求申し上げます。', subject: '件名' },
     receipt: { title: '領収書', amount: '領収金額', lead: '下記の金額を、正に領収いたしました。', subject: '但し書き（何の代金か）' },
     estimate: { title: '見積書', amount: 'お見積金額', lead: '下記のとおり、お見積り申し上げます。', subject: '件名' },
+    delivery: { title: '納品書', amount: '合計金額', lead: '下記のとおり、納品いたします。', subject: '件名' },
   };
   var doc = 'invoice';
   var items = [{ name: '', qty: '1', price: '', rate: 10 }];
@@ -234,7 +236,7 @@
     $('subjectLabel').textContent = d.subject;
     $('invoiceOnly').hidden = doc !== 'invoice';
     $('estimateOnly').hidden = doc !== 'estimate';
-    $('whField').hidden = doc === 'receipt';
+    $('whField').hidden = doc !== 'invoice' && doc !== 'estimate';
 
     var reg = $('reg').value.trim().replace(/[Ｔｔt]/, 'T').replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xfee0); });
     var regOk = reg === '' || /^T\d{13}$/.test(reg);
@@ -243,7 +245,7 @@
 
     var ls = lines();
     var tax = C.invoiceTax(ls.filter(function (l) { return l.ok; }).map(function (l) { return { amount: l.amount, rate: l.rate }; }), false, 'floor');
-    var wh = doc !== 'receipt' && $('wh').checked ? C.withholding(tax.total.net) : 0;
+    var wh = (doc === 'invoice' || doc === 'estimate') && $('wh').checked ? C.withholding(tax.total.net) : 0;
     var pay = tax.total.gross - wh;
 
     var s = $('sheet');
@@ -314,7 +316,7 @@
     sumRow('合計（税込）', '¥' + num(tax.total.gross), wh ? '' : 'total');
     if (wh) {
       sumRow('源泉徴収税額', '−¥' + num(wh));
-      sumRow('差引ご請求額', '¥' + num(pay), 'total');
+      sumRow(doc === 'estimate' ? '差引お支払額' : '差引ご請求額', '¥' + num(pay), 'total');
     }
     s.appendChild(sum);
 
