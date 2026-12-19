@@ -1,75 +1,77 @@
 <!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>サクッと請求書 | サポート</title><meta name="description" content="個人事業主・フリーランス向けの請求書アプリ。請求書・見積書・納品書・領収書を、登録なしで iPhone だけで PDF に。インボイス制度と源泉徴収に対応。毎月3通まで無料。"><style>body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;color:#16233A;line-height:1.8;max-width:720px;margin:0 auto;padding:32px 20px 64px}h1{font-size:24px}h3{font-size:15px;margin-top:22px;color:#1D4E89}h2{font-size:17px;margin-top:32px;border-left:4px solid #1D4E89;padding-left:10px}a{color:#1D4E89}table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid #E3E8EF}th{white-space:nowrap;width:7em;font-weight:600}small{color:#6B7686}</style></head><body>
 <!-- visual:start -->
 <style>
-body{overflow-wrap:anywhere}
-.v-hero{display:flex;gap:16px;align-items:center;margin-top:8px}
-.v-hero img{width:72px;height:72px;border-radius:17px;flex:none}
-.v-hero h1{margin:0;font-size:26px;line-height:1.4}
-.v-hero p{margin:2px 0 0;font-size:14px;color:#5B6676;line-height:1.7}
-.v-tag{font-size:22px;font-weight:800;line-height:1.5;margin:22px 0 10px}
-.v-badges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
-.v-badges li{background:#E8EFF8;color:#1D4E89;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px}
-.v-cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 8px}
-.v-soon{background:#16233A;color:#fff;font-weight:700;font-size:14px;padding:10px 18px;border-radius:999px}
-.v-cta a{font-weight:700;font-size:14px;padding:9px 16px;border-radius:999px;border:1.5px solid #1D4E89;text-decoration:none}
-.v-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:16px 0 6px}
-.v-phone{border:6px solid #16233A;border-radius:26px;overflow:hidden;line-height:0;background:#fff;box-shadow:0 10px 24px rgba(22,35,58,.15)}
-.v-phone img{width:100%;height:auto;display:block}
-.v-step p{margin:12px 0 0;font-size:15px;line-height:1.5}
-.v-step .v-d{margin-top:4px;font-size:13px;color:#5B6676;line-height:1.7}
-.v-n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#1D4E89;color:#fff;font-size:13px;font-weight:800;margin-right:8px}
-@media(max-width:620px){.v-steps{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:68%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-right:-20px;padding-right:20px}.v-step{scroll-snap-align:start}}
-.v-docs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
-.v-docs div{background:#F4F5F7;border-radius:14px;padding:14px 6px 10px;text-align:center;font-weight:700;font-size:14px}
-.v-docs svg{width:30px;height:30px;color:#1D4E89;display:block;margin:0 auto 4px}
-.v-feats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px 0}
-.v-feat{display:flex;gap:12px;align-items:flex-start;background:#F4F5F7;border-radius:14px;padding:14px}
-.v-ico{flex:none;width:40px;height:40px;border-radius:11px;background:#E8EFF8;color:#1D4E89;display:grid;place-items:center}
-.v-ico svg{width:22px;height:22px}
-.v-feat b{display:block;font-size:15px;line-height:1.5}
-.v-feat div span{display:block;font-size:13px;color:#5B6676;line-height:1.7}
-.v-plans{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
-.v-plan{border:1.5px solid #E3E8EF;border-radius:16px;padding:16px}
-.v-plan.pro{border-color:#1D4E89;background:#F6F9FD}
-.v-plan h3{margin:0 0 2px;font-size:16px;color:#16233A}
-.v-plan .v-price{font-size:22px;font-weight:800;margin:0 0 8px}
-.v-plan .v-price small{display:block;font-size:13px;font-weight:600;color:#5B6676}
-.v-plan ul{margin:0;padding:0;list-style:none;font-size:14px}
-.v-plan li{padding-left:22px;position:relative;margin:5px 0;line-height:1.6}
-.v-plan li::before{content:"";position:absolute;left:2px;top:.45em;width:10px;height:5px;border-left:2.5px solid #1E7A52;border-bottom:2.5px solid #1E7A52;transform:rotate(-45deg)}
-@media(max-width:560px){.v-feats,.v-plans{grid-template-columns:1fr}.v-docs{grid-template-columns:repeat(2,1fr)}}
+body{max-width:760px;padding:0 24px 96px;line-height:1.75;letter-spacing:.02em;color:#111826;overflow-wrap:anywhere}
+h2{font-size:22px;line-height:1.5;margin:64px 0 8px;padding:24px 0 0;border-left:0;border-top:1px solid #111826}
+h3{font-size:16px;color:#111826;margin-top:24px}
+th,td{border-bottom:1px solid #D9DDE3;padding:12px 8px}
+.v-hero{display:flex;gap:16px;align-items:center;padding-top:40px}
+.v-hero img{width:64px;height:64px;border-radius:15px;flex:none}
+.v-hero h1{margin:0;font-size:20px;line-height:1.4}
+.v-hero p{margin:0;font-size:14px;color:#55606F;line-height:1.7}
+.v-tag{font-size:40px;font-weight:800;line-height:1.35;letter-spacing:.01em;margin:32px 0 24px;text-wrap:balance}
+.v-tag span{display:inline-block}
+.v-facts{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:8px 40px;margin:0 0 24px;padding:16px 0;border-top:1px solid #D9DDE3;border-bottom:1px solid #D9DDE3}
+.v-facts div{margin:0}
+.v-facts dt{font-size:13px;color:#55606F}
+.v-facts dd{margin:0;font-size:17px;font-weight:700;line-height:1.5}
+.v-cta{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;margin:0}
+.v-cta b{font-size:16px}
+.v-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:24px}
+.v-step p{margin:0}
+.v-n{font-size:40px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.v-t{font-size:17px;font-weight:700;line-height:1.5;margin-top:8px !important;min-height:3em}
+.v-d{font-size:14px;color:#55606F;line-height:1.7;min-height:3.4em}
+.v-shot{margin-top:16px;border:1px solid #111826;border-radius:22px;overflow:hidden;line-height:0}
+.v-shot img{width:100%;height:auto;display:block}
+.v-feats{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin:8px 0 0}
+.v-feats div{padding:20px 0;border-bottom:1px solid #D9DDE3}
+.v-feats dt{font-size:17px;font-weight:700;line-height:1.5}
+.v-feats dd{margin:4px 0 0;font-size:14px;color:#55606F;line-height:1.7}
+.v-cmp{margin-top:8px}
+.v-cmp th{width:auto;white-space:normal;font-weight:400}
+.v-cmp thead th{font-weight:700;font-size:15px;border-bottom:1px solid #111826}
+.v-cmp td{width:28%}
+.v-cmp td:last-child{font-weight:700}
+@media(max-width:640px){.v-tag{font-size:30px}.v-facts{grid-template-columns:1fr 1fr}.v-steps{grid-template-columns:1fr;gap:48px}.v-d,.v-t{min-height:0}.v-shot{max-width:280px}.v-feats{grid-template-columns:1fr}}
 </style>
 <div class="v-hero"><img src="img/icon.png" width="144" height="144" alt=""><div>
 <h1>サクッと請求書</h1>
 <p>フリーランス・個人事業主のための、請求書・見積書・納品書・領収書作成アプリです。インボイス制度と源泉徴収に対応し、アカウント登録なしで使えます。</p>
 </div></div>
-<p class="v-tag">請求書を、iPhone だけで、その場で PDF に。</p>
-<ul class="v-badges"><li>毎月3通まで無料</li><li>アカウント登録なし</li><li>インボイス・源泉徴収に対応</li><li>広告なし</li></ul>
-<div class="v-cta"><span class="v-soon">App Store で近日公開</span><a href="../tools/seikyusho-sakusei/">ブラウザの無料ツールで作ってみる</a></div>
+<p class="v-tag"><span>請求書を、</span><span>iPhone だけで、</span><span>その場で PDF に。</span></p>
+<dl class="v-facts"><div><dt>無料で作れる数</dt><dd>毎月3通</dd></div><div><dt>アカウント登録</dt><dd>なし</dd></div><div><dt>広告</dt><dd>なし</dd></div><div><dt>対応</dt><dd>インボイス・源泉徴収</dd></div></dl>
+<p class="v-cta"><b>App Store で近日公開</b><a href="../tools/seikyusho-sakusei/">ブラウザの無料ツールで作ってみる →</a></p>
 
 <h2>3つの手順で、PDF まで</h2>
 <div class="v-steps">
-<div class="v-step"><div class="v-phone"><img src="img/edit.png" width="520" height="1125" loading="lazy" alt="請求書を作成する画面。宛先・件名・品目・単価を入れると、下に税込の合計が出る"></div><p><span class="v-n">1</span><b>宛先と金額を入れる</b></p><p class="v-d">消費税と合計は、入れたそばから計算されます。</p></div>
-<div class="v-step"><div class="v-phone"><img src="img/doc.png" width="520" height="1125" loading="lazy" alt="できあがった請求書の画面。書類の見た目を確かめて、下の「PDFを送る」を押す"></div><p><span class="v-n">2</span><b>できあがりを見て、PDF を送る</b></p><p class="v-d">メールや LINE で、そのまま送れます。</p></div>
-<div class="v-step"><div class="v-phone"><img src="img/home.png" width="520" height="1125" loading="lazy" alt="一覧の画面。入金待ちの合計と、請求書ごとの未入金・入金済・送付済の印が並ぶ"></div><p><span class="v-n">3</span><b>入金まで、ひと目で分かる</b></p><p class="v-d">入金待ちの合計と、送ったかどうかが一覧に出ます。</p></div>
+<div class="v-step"><p class="v-n">1</p><p class="v-t">宛先と金額を入れる</p><p class="v-d">消費税と合計は、入れたそばから計算されます。</p><div class="v-shot"><img src="img/edit.png" width="520" height="1125" loading="lazy" alt="請求書を作成する画面。宛先・件名・品目・単価を入れると、下に税込の合計が出る"></div></div>
+<div class="v-step"><p class="v-n">2</p><p class="v-t">できあがりを見て、PDF を送る</p><p class="v-d">メールや LINE で、そのまま送れます。</p><div class="v-shot"><img src="img/doc.png" width="520" height="1125" loading="lazy" alt="できあがった請求書の画面。書類の見た目を確かめて、下の「PDFを送る」を押す"></div></div>
+<div class="v-step"><p class="v-n">3</p><p class="v-t">入金まで、ひと目で分かる</p><p class="v-d">入金待ちの合計と、送ったかどうかが一覧に出ます。</p><div class="v-shot"><img src="img/home.png" width="520" height="1125" loading="lazy" alt="一覧の画面。入金待ちの合計と、請求書ごとの未入金・入金済・送付済の印が並ぶ"></div></div>
 </div>
-
-<h2>作れる書類</h2>
-<div class="v-docs"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>請求書</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>見積書</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>納品書</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>領収書</div></div>
 
 <h2>特長</h2>
-<div class="v-feats">
-<div class="v-feat"><span class="v-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6l1.5 1.5L9 5M12 6h7M5 12l1.5 1.5L9 11M12 12h7M5 18l1.5 1.5L9 17M12 18h7"/></svg></span><div><b>インボイスと源泉徴収に対応</b><span>登録番号・税率ごとの消費税を記載。源泉徴収も自動で計算します。</span></div></div>
-<div class="v-feat"><span class="v-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0114-5l2 2M20 12a8 8 0 01-14 5l-2-2M20 4v5h-5M4 20v-5h5"/></svg></span><div><b>毎月の請求は、1タップ</b><span>毎月の請求書は、「今月分を作成」を押すだけです。</span></div></div>
-<div class="v-feat"><span class="v-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><div><b>未入金と期限切れが分かる</b><span>入金待ちの合計と、支払期限を過ぎた請求書を確かめられます。</span></div></div>
-<div class="v-feat"><span class="v-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V8a5 5 0 0110 0v3M5 11h14v9H5z"/></svg></span><div><b>データは端末の中だけ</b><span>アカウント登録はありません。書類は、iPhone の中に保存します。</span></div></div>
-</div>
+<dl class="v-feats">
+<div><dt>4種類の書類を作れる</dt><dd>請求書・見積書・納品書・領収書。</dd></div>
+<div><dt>インボイスと源泉徴収に対応</dt><dd>登録番号・税率ごとの消費税を記載。源泉徴収も自動で計算します。</dd></div>
+<div><dt>毎月の請求は、1タップ</dt><dd>毎月の請求書は、「今月分を作成」を押すだけです。</dd></div>
+<div><dt>未入金と期限切れが分かる</dt><dd>入金待ちの合計と、支払期限を過ぎた請求書を確かめられます。</dd></div>
+<div><dt>データは端末の中だけ</dt><dd>アカウント登録はありません。書類は、iPhone の中に保存します。</dd></div>
+<div><dt>広告なし</dt><dd>無料のままでも、広告は出ません。</dd></div>
+</dl>
 
 <h2>無料と Pro</h2>
-<div class="v-plans">
-<div class="v-plan"><h3>無料</h3><p class="v-price">0円</p><ul><li>毎月3通まで作成（毎月1日に戻ります）</li><li>アプリのロック</li><li>バックアップ</li><li>広告なし</li></ul></div>
-<div class="v-plan pro"><h3>Pro</h3><p class="v-price">月額 480円<small>年額 3,800円 ／ 買い切り 5,800円</small></p><ul><li>書類を無制限に作成</li><li>電子印鑑・ロゴ</li><li>売上レポート</li><li>会計ソフトに売上を自動で登録</li><li>年額は、7日間の無料お試しつき</li></ul></div>
-</div>
+<table class="v-cmp">
+<thead><tr><th></th><th>無料</th><th>Pro</th></tr></thead>
+<tbody>
+<tr><th>作れる書類の数</th><td>毎月3通</td><td>無制限</td></tr>
+<tr><th>電子印鑑・ロゴ</th><td>—</td><td>○</td></tr>
+<tr><th>売上レポート</th><td>—</td><td>○</td></tr>
+<tr><th>会計ソフトに売上を自動で登録</th><td>—</td><td>○</td></tr>
+<tr><th>アプリのロック・バックアップ</th><td>○</td><td>○</td></tr>
+<tr><th>値段</th><td>0円</td><td>月額 480円<br>年額 3,800円（7日間の無料お試しつき）<br>買い切り 5,800円</td></tr>
+</tbody>
+</table>
 <!-- visual:end -->
 <h2 id="about">このアプリについて</h2>
 <table>
