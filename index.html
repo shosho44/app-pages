@@ -14,28 +14,37 @@
 </head>
 <body>
 <div class="wrap">
-  <h1>サクッとアプリ</h1>
-  <p class="lead">個人の開発者が作っている iPhone アプリと、無料ツールのサイトです。アプリは、アカウント登録なしで使えます。データは端末の中だけに保存します。</p>
+  <div class="hero">
+    <div>
+      <h1>サクッとアプリ</h1>
+      <p class="tag">請求書と帳簿を、iPhone だけで。</p>
+      <p class="lead">副業・フリーランス・個人事業主のための iPhone アプリと、登録なしで使える無料ツールのサイトです。</p>
+      <ul class="badges"><li>アカウント登録なし</li><li>データは端末の中だけ</li><li>広告なし</li></ul>
+    </div>
+    <div class="phone"><img src="sakutto-invoice/img/home.png" width="520" height="1125" alt="サクッと請求書の一覧の画面。入金待ちの合計と、請求書ごとの入金・送付の状態が並ぶ"></div>
+  </div>
 
   <h2>アプリ</h2>
   <div class="list">
     <!-- apps:start（node scripts/marketing.mjs --site --write が作る。手で直さない） -->
-    <a class="item" href="sakutto-chobo/"><b>サクッと帳簿</b><span>副業・フリーランス・個人事業主のための、売上と経費の記録アプリです。金額と科目を選ぶだけで、月ごと・年ごとの利益と、確定申告で使う科目ごとの合計が出ます。アカウント登録なしで使えます。</span></a>
-    <a class="item" href="sakutto-invoice/"><b>サクッと請求書</b><span>フリーランス・個人事業主のための、請求書・見積書・納品書・領収書作成アプリです。インボイス制度と源泉徴収に対応し、アカウント登録なしで使えます。</span></a>
+    <a class="item app" href="sakutto-chobo/"><img class="appicon" src="img/sakutto-chobo-icon.png" width="144" height="144" alt=""><span class="tx"><b>サクッと帳簿</b><span>副業・フリーランス・個人事業主のための、売上と経費の記録アプリです。金額と科目を選ぶだけで、月ごと・年ごとの利益と、確定申告で使う科目ごとの合計が出ます。アカウント登録なしで使えます。</span></span></a>
+    <a class="item app" href="sakutto-invoice/"><img class="appicon" src="img/sakutto-invoice-icon.png" width="144" height="144" alt=""><span class="tx"><b>サクッと請求書</b><span>フリーランス・個人事業主のための、請求書・見積書・納品書・領収書作成アプリです。インボイス制度と源泉徴収に対応し、アカウント登録なしで使えます。</span></span></a>
     <!-- apps:end -->
   </div>
 
   <h2>無料ツール（登録不要）</h2>
-  <div class="list">
-    <a class="item" href="tools/seikyusho-sakusei/"><b>請求書・領収書・見積書・納品書の作成</b><span>入力するだけで書類ができあがり、PDF に保存・印刷できます。</span></a>
-    <a class="item" href="tools/fukugyo-zeikin/"><b>副業の確定申告の判定と税金の目安</b><span>20万円の判定と、所得税・住民税の目安。</span></a>
-    <a class="item" href="tools/"><b>ツールの一覧</b><span>源泉徴収、消費税、家事按分、減価償却など。</span></a>
+  <div class="grid">
+    <a class="tile wide" href="tools/seikyusho-sakusei/"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span><span><b>請求書・領収書・見積書・納品書の作成</b><span class="d">入力するだけで書類ができあがり、PDF に保存・印刷できます。</span></span></a>
+    <a class="tile" href="tools/fukugyo-zeikin/"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6l1.5 1.5L9 5M12 6h7M5 12l1.5 1.5L9 11M12 12h7M5 18l1.5 1.5L9 17M12 18h7"/></svg></span><span><b>副業の確定申告の判定と税金の目安</b><span class="d">20万円の判定と、所得税・住民税の目安。</span></span></a>
+    <a class="tile" href="tools/gensen/"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l5 7 5-7M12 11v9M8 13h8M8 16.5h8"/></svg></span><span><b>源泉徴収税の計算</b><span class="d">報酬から、源泉徴収税と手取りを計算。</span></span></a>
+    <a class="tile" href="tools/kaji-anbun/"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v10h12V10M12 13v7"/></svg></span><span><b>家事按分の計算</b><span class="d">家賃・電気代などを、仕事の分に分ける。</span></span></a>
+    <a class="tile" href="tools/"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="5" cy="6" r="1"/><circle cx="5" cy="12" r="1"/><circle cx="5" cy="18" r="1"/></svg></span><span><b>ツールの一覧</b><span class="d">消費税、減価償却、請求書の書き方など。</span></span></a>
   </div>
 
   <h2>調べたこと</h2>
-  <div class="list">
-    <a class="item" href="research/chobo-app-reviews/"><b>確定申告・帳簿アプリに求められていること</b><span>App Store のレビュー1,821件を、褒められている点と不満に分けて数えました。</span></a>
-    <a class="item" href="research/chobo-app-erabikata/"><b>副業・個人事業主の帳簿アプリの選び方</b><span>入れる前に確かめる8つの点。</span></a>
+  <div class="grid">
+    <a class="tile" href="research/chobo-app-reviews/"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M6 20V11M12 20V5M18 20v-7"/></svg></span><span><b>確定申告・帳簿アプリに求められていること</b><span class="d">App Store のレビュー1,821件を、褒められている点と不満に分けて数えました。</span></span></a>
+    <a class="tile" href="research/chobo-app-erabikata/"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span><span><b>副業・個人事業主の帳簿アプリの選び方</b><span class="d">入れる前に確かめる8つの点。</span></span></a>
   </div>
 
   <p class="note">個人の開発者が運営しています。お問い合わせは、各アプリのページからお願いします。</p>

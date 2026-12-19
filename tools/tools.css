@@ -63,3 +63,28 @@ footer.site { margin-top: 40px; font-size: 12px; color: var(--sub); line-height:
 .sample .two { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .mk { display: inline-block; min-width: 1.5em; text-align: center; background: var(--primary); color: #fff; border-radius: 999px; font-size: 11px; font-weight: 700; padding: 0 5px; margin-right: 3px; line-height: 1.6; }
 @media (max-width: 480px) { h1 { font-size: 22px; } .result .big dd { font-size: 24px; } }
+/* visual:start（node scripts/site-visual.mjs が作る。手で直さない） */
+.hero { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; background: var(--card); border-radius: 24px; padding: 28px 24px 0 28px; margin: 16px 0 8px; overflow: hidden; }
+.hero h1 { font-size: 30px; margin: 0 0 6px; }
+.hero .tag { font-size: 19px; font-weight: 800; line-height: 1.5; margin: 0 0 10px; color: var(--primary); }
+.hero .lead { margin-bottom: 14px; }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; padding: 0; list-style: none; }
+.badges li { background: var(--soft); color: var(--primary); font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: 999px; margin: 0; }
+.phone { width: 210px; border: 7px solid var(--ink); border-radius: 30px; overflow: hidden; background: #fff; box-shadow: 0 14px 30px rgba(22,35,58,.18); line-height: 0; }
+.phone img { width: 100%; height: auto; display: block; }
+.hero .phone { border-bottom: 0; border-radius: 30px 30px 0 0; height: 320px; align-self: end; box-shadow: none; }
+@media (max-width: 600px) { .hero { grid-template-columns: 1fr; padding: 24px 20px 0; } .hero .phone { margin: 0 auto; height: 260px; } }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 12px 0; }
+@media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+.tile { display: flex; gap: 14px; align-items: flex-start; background: var(--card); border-radius: 16px; padding: 16px; text-decoration: none; color: var(--ink); }
+a.tile:hover, .list a.item:hover { box-shadow: 0 0 0 2px #C9D9EE; }
+.tile .ico { flex: none; width: 44px; height: 44px; border-radius: 12px; background: var(--soft); color: var(--primary); display: grid; place-items: center; }
+.tile .ico svg { width: 24px; height: 24px; }
+.tile b { display: block; color: var(--primary); font-size: 15px; line-height: 1.5; }
+.tile .d { display: block; font-size: 13px; color: var(--sub); line-height: 1.6; margin-top: 2px; }
+.tile.wide { grid-column: 1 / -1; }
+.tile.wide .ico { background: var(--primary); color: #fff; }
+.list a.item.app { display: flex; gap: 14px; align-items: center; }
+.list a.item.app .tx { display: block; }
+.appicon { width: 56px; height: 56px; border-radius: 13px; flex: none; }
+/* visual:end */
