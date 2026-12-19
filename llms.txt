@@ -1,0 +1,20 @@
+# サクッとアプリ（sakutto-apps.com）
+
+> 副業・フリーランス・個人事業主向けの iPhone アプリ「サクッと請求書」「サクッと帳簿」と、登録なしで使える無料の計算・作成ツールのサイトです。個人の開発者が運営しています。
+
+## ページ
+
+- https://sakutto-apps.com/
+- https://sakutto-apps.com/tools/
+- https://sakutto-apps.com/tools/seikyusho-sakusei/
+- https://sakutto-apps.com/tools/fukugyo-zeikin/
+- https://sakutto-apps.com/tools/shohizei-tokurei/
+- https://sakutto-apps.com/tools/gensen/
+- https://sakutto-apps.com/tools/invoice-tax/
+- https://sakutto-apps.com/tools/seikyusho-kakikata/
+- https://sakutto-apps.com/tools/kaji-anbun/
+- https://sakutto-apps.com/tools/genka-shokyaku/
+- https://sakutto-apps.com/research/chobo-app-reviews/
+- https://sakutto-apps.com/research/chobo-app-erabikata/
+- https://sakutto-apps.com/sakutto-invoice/
+- https://sakutto-apps.com/sakutto-chobo/

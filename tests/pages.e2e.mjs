@@ -11,7 +11,7 @@ const OUT = process.argv[2];
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.xml': 'application/xml' };
 
 // 公開先と同じ置き場所で配信する（独自ドメインに移したら、空にする。scripts/pages-domain.mjs が書き換える）
-const PREFIX = '/app-pages';
+const PREFIX = '';
 const server = createServer(async (req, res) => {
   let path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   if (!path.startsWith(PREFIX + '/')) return res.writeHead(404).end();
