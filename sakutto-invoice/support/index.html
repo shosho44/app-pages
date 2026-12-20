@@ -5,6 +5,12 @@
 .sup h3{font-size:16px;margin:32px 0 4px}
 .sup #faq p{margin:0;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--sub)}
 .sup #faq p b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.sup #faq.js p{padding:0}
+.sup #faq.js p b{margin:0;padding:16px 28px 16px 0;cursor:pointer;position:relative}
+.sup #faq.js p b::after{content:"+";position:absolute;right:4px;top:12px;font-size:20px;font-weight:400;color:var(--sub)}
+.sup #faq.js p.open b::after{content:"−"}
+.sup #faq.js p .a{display:none;padding:0 0 16px}
+.sup #faq.js p.open .a{display:block}
 .find{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--ink);border-radius:8px;margin-top:16px}
 .none{color:var(--sub);padding:16px 0}
 @media(max-width:760px){.sup h1{font-size:28px}}</style><style>
@@ -196,16 +202,28 @@ th,td{padding:12px 8px 12px 0;font-size:14px}
 </footer>
 </div>
 <script>
-// よくある質問を、入れた言葉で絞る（見つからない質問と、空になったまとまりの見出しを隠す）
+// よくある質問: 質問を押すと答えが開く（スクリプトが動かないときは、全部が開いたまま読める）。入れた言葉で絞る（見つからない質問と、空になったまとまりの見出しを隠す。絞っているあいだは、答えを開く）
 (function () {
   var box = document.getElementById('find'), faq = document.getElementById('faq');
   if (!box || !faq) return;
   var none = document.createElement('p'); none.className = 'none'; none.textContent = '見つかりませんでした。別の言葉で探すか、下の問い合わせ先までご連絡ください。'; none.hidden = true; faq.appendChild(none);
+  Array.prototype.forEach.call(faq.querySelectorAll('p'), function (p) {
+    var b = p.querySelector('b'); if (!b) return;
+    var a = document.createElement('span'); a.className = 'a';
+    var br = p.querySelector('br'); if (br) p.removeChild(br);
+    while (b.nextSibling) a.appendChild(b.nextSibling);
+    p.appendChild(a);
+    b.setAttribute('role', 'button'); b.setAttribute('tabindex', '0'); b.setAttribute('aria-expanded', 'false');
+    var flip = function () { var on = p.classList.toggle('open'); b.setAttribute('aria-expanded', on ? 'true' : 'false'); };
+    b.addEventListener('click', flip);
+    b.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+  });
+  faq.classList.add('js');
   box.addEventListener('input', function () {
     var w = box.value.trim().toLowerCase(), hit = 0, head = null, any = false;
     Array.prototype.forEach.call(faq.children, function (el) {
       if (el.tagName === 'H3') { if (head) head.hidden = !any; head = el; any = false; }
-      else if (el.tagName === 'P' && el !== none) { var on = !w || el.textContent.toLowerCase().indexOf(w) >= 0; el.hidden = !on; if (on) { any = true; hit++; } }
+      else if (el.tagName === 'P' && el !== none) { var on = !w || el.textContent.toLowerCase().indexOf(w) >= 0; el.hidden = !on; if (on) { any = true; hit++; } var q = el.querySelector('b'); if (q) { var open = !!w && on; el.classList.toggle('open', open); q.setAttribute('aria-expanded', open ? 'true' : 'false'); } }
     });
     if (head) head.hidden = !any;
     none.hidden = hit > 0;
