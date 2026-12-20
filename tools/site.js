@@ -19,6 +19,15 @@
   HEAD = document.body.getAttribute('data-cta-head') || HEAD;
   BODY = document.body.getAttribute('data-cta-body') || BODY;
 
+  // どのページから App Store へ進んだかを、App Store Connect の「キャンペーン」で見分ける。
+  // CAMPAIGN_PT（プロバイダトークン。App Store Connect のキャンペーンリンクの作成画面に出る pt の値）を入れると、
+  // リンクに pt と ct（ページの場所から作る名前。例: tools-gensen）が付く。空のあいだは、何も付けない
+  var CAMPAIGN_PT = '';
+  if (APP_STORE_URL && CAMPAIGN_PT) {
+    var ct = (location.pathname.replace(/^\/+|\/+$/g, '').replace(/[^A-Za-z0-9]+/g, '-') || 'top').slice(0, 40);
+    APP_STORE_URL += (APP_STORE_URL.indexOf('?') < 0 ? '?' : '&') + 'pt=' + CAMPAIGN_PT + '&ct=' + ct + '&mt=8';
+  }
+
   var cta = document.getElementById('cta');
   if (cta) {
     cta.className = 'cta';
