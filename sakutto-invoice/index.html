@@ -1,7 +1,8 @@
 <!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>サクッと請求書｜iPhone で請求書を PDF に。登録なし・毎月3通まで無料</title><meta name="description" content="個人事業主・フリーランス向けの請求書アプリ。請求書・見積書・納品書・領収書を、登録なしで iPhone だけで PDF に。インボイス制度と源泉徴収に対応。毎月3通まで無料。"><link rel="canonical" href="https://sakutto-apps.com/sakutto-invoice/"><meta property="og:type" content="website"><meta property="og:title" content="サクッと請求書｜iPhone で請求書を PDF に。登録なし・毎月3通まで無料"><meta property="og:description" content="個人事業主・フリーランス向けの請求書アプリ。請求書・見積書・納品書・領収書を、登録なしで iPhone だけで PDF に。インボイス制度と源泉徴収に対応。毎月3通まで無料。"><meta property="og:url" content="https://sakutto-apps.com/sakutto-invoice/"><meta property="og:locale" content="ja_JP"><meta name="app-name" content="サクッと請求書"><meta name="app-lead" content="フリーランス・個人事業主のための、請求書・見積書・納品書・領収書作成アプリです。インボイス制度と源泉徴収に対応し、アカウント登録なしで使えます。"><style>
 :root{--ink:#111826;--sub:#55606F;--line:#D9DDE3;--navy:#1D4E89}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:var(--ink);background:#fff;line-height:1.8;font-size:16px;text-wrap:pretty;-webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--navy);text-underline-offset:3px}
@@ -79,7 +80,8 @@ footer a{color:var(--sub)}
 section{padding:64px 0}
 h1{font-size:34px}
 h2{font-size:24px;margin-bottom:28px}
-.bar nav{display:none}
+.bar{flex-wrap:wrap;gap:8px 16px;padding:14px 0}
+.bar nav{gap:6px 16px;font-size:13px;flex-wrap:wrap}
 .hero{padding-top:32px}
 .hero h1{font-size:34px}
 .sample,.merit,.split,.trust{grid-template-columns:1fr;gap:32px}
@@ -101,7 +103,7 @@ th,td{padding:12px 8px 12px 0;font-size:14px}
 <div class="wrap">
 <header class="bar">
 <a class="brand" href="./"><img src="img/icon.png" width="144" height="144" alt="">サクッと請求書</a>
-<nav><a href="#price">値段</a><a href="https://invoice.sakutto-apps.com/">ブラウザ版</a><a href="support/">サポート</a></nav>
+<nav aria-label="サイトの案内"><a href="#price">値段</a><a href="https://invoice.sakutto-apps.com/">ブラウザ版</a><a href="support/">サポート</a><a href="../tools/">無料ツール</a><a href="../">ホーム</a></nav>
 </header>
 
 <section class="hero">
@@ -215,7 +217,7 @@ th,td{padding:12px 8px 12px 0;font-size:14px}
 
 <footer>
 <p><a href="support/">サポート</a><a href="terms.html">利用規約</a><a href="privacy.html">プライバシーポリシー</a><a href="../about/">運営者について</a></p>
-<p><span>無料ツール</span><a href="../tools/seikyusho-sakusei/">請求書の作成ツール</a><a href="../tools/gensen/">源泉徴収税の計算ツール</a><a href="../tools/invoice-tax/">インボイスの消費税計算</a><a href="../tools/seikyusho-kakikata/">請求書の書き方</a></p>
+<p><a href="../tools/">無料ツールの一覧</a><a href="../tools/seikyusho-sakusei/">請求書の作成ツール</a><a href="../tools/gensen/">源泉徴収税の計算ツール</a><a href="../tools/invoice-tax/">インボイスの消費税計算</a><a href="../tools/seikyusho-kakikata/">請求書の書き方</a></p>
 </footer>
 </div>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dd7bdd8833154d5aaa23daaa271454bf"}'></script>

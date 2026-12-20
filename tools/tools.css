@@ -91,6 +91,17 @@ h2 { font-size: 22px; line-height: 1.5; margin: 64px 0 8px; padding: 24px 0 0; b
 .list a.item.app { justify-content: flex-start; gap: 20px; }
 .list a.item.app .tx { display: block; font-size: inherit; }
 .appicon { width: 56px; height: 56px; border-radius: 13px; flex: none; }
+/* どのページにも出す帯: ホーム・2本のアプリ・無料ツール（2026-12-20。ページの中から、ほかのページへの行き方が分からない、という指摘） */
+.gnav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 24px; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.gnav a { color: var(--ink); text-decoration: none; }
+.gnav a:hover { text-decoration: underline; }
+.gnav .home { font-weight: 800; letter-spacing: .04em; }
+.gnav .links { display: flex; flex-wrap: wrap; gap: 6px 24px; }
+@media print { .gnav { display: none !important; } }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* 見出しと本文は、文節の切れ目で折り返す（対応するブラウザだけ） */
+h1, h2, h3, p, li, .row b, .row .d, .lead { word-break: auto-phrase; }
 /* トップ: アプリは、画面つきの大きなカード2枚（主役）。ツールと記事は、その下に2列で小さく */
 .apps { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
 .apps a.item.app { display: grid; grid-template-columns: 56px 1fr; gap: 0 20px; grid-template-rows: 1fr auto; align-items: start; padding: 32px 32px 0; border: 0; border-radius: 16px; background: var(--soft); }
