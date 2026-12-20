@@ -22,19 +22,23 @@ p{margin:0 0 12px}
 .btn{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:14px 26px;border-radius:8px}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
 .soon{font-size:14px;color:var(--sub)}
-.hero{padding:56px 0 0;border-top:0}
-.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:end}
-.hero-copy{padding-bottom:96px}
-.lead{font-size:17px;color:var(--sub);max-width:30em}
+/* 最初の画面: ここだけ、うすい灰の地を画面の幅いっぱいに敷く（ほかの区画は白。2026-12-20 に3案からユーザーが選んだ） */
+html{overflow-x:hidden}
+.hero{padding:64px 0 0;border-top:0;background:#F3F5F8;margin:0 calc(50% - 50vw);text-align:center}
+.hero-in{max-width:1040px;margin:0 auto;padding:0 24px}
+.hero h1{font-size:56px;margin-bottom:16px}
+.eyebrow{font-size:14px;font-weight:700;color:var(--sub);margin:0 0 14px}
+.lead{font-size:17px;color:var(--sub);max-width:36em;margin:0 auto}
+.hero .facts,.hero .cta{justify-content:center}
+.trio{display:grid;grid-template-columns:1fr 1.18fr 1fr;gap:32px;align-items:end;max-width:880px;margin:56px auto 0;text-align:left}
+.trio figure{margin:0}
+.trio figcaption{margin-bottom:12px;font-size:13px;color:var(--sub);line-height:1.6}
+.trio figcaption b{display:block;font-size:15px;color:var(--ink)}
 .facts{list-style:none;display:flex;flex-wrap:wrap;gap:6px 28px;padding:0;margin:28px 0 32px;font-weight:700;font-size:15px}
 .facts li::before{content:"";display:inline-block;width:7px;height:12px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px);margin-right:10px}
 .phone{border:1px solid var(--ink);border-radius:30px;overflow:hidden;background:#F4F5F7}
-.hero .phone{border-bottom:0;border-radius:30px 30px 0 0;max-width:320px;margin-left:auto;aspect-ratio:520/900}
+.hero .phone{border-bottom:0;border-radius:28px 28px 0 0;aspect-ratio:520/760;background:#fff}
 .phone img{width:100%}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
-.n{font-size:44px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;margin-bottom:12px}
-.step .sub{min-height:3.6em}
-.step .phone{margin-top:20px;border-radius:24px}
 .sample{display:grid;grid-template-columns:1fr .8fr;gap:64px;align-items:center}
 .sheet{border:1px solid var(--line);aspect-ratio:1000/1000;overflow:hidden}
 .sheet img{width:100%}
@@ -74,13 +78,11 @@ section{padding:64px 0}
 h1{font-size:34px}
 h2{font-size:24px;margin-bottom:28px}
 .bar nav{display:none}
-.hero{padding-top:24px}
-.hero-grid,.steps,.sample,.merit,.split,.trust{grid-template-columns:1fr;gap:32px}
-.hero-copy{padding-bottom:8px}
-.hero .phone{margin:0 auto;max-width:260px}
-.step .sub{min-height:0}
-.step .phone{max-width:260px;margin-left:auto;margin-right:auto}
-.steps{gap:56px}
+.hero{padding-top:32px}
+.hero h1{font-size:34px}
+.sample,.merit,.split,.trust{grid-template-columns:1fr;gap:32px}
+.trio{grid-template-columns:1fr;gap:40px;max-width:260px;margin-top:40px}
+.trio figure:not(:last-child) .phone{border-bottom:1px solid var(--ink);border-radius:28px}
 .merit{padding:32px 0}
 .merit:nth-of-type(even) .crop{order:0}
 .btn{display:block;text-align:center}
@@ -101,23 +103,17 @@ th,td{padding:12px 8px 12px 0;font-size:14px}
 </header>
 
 <section class="hero">
-<div class="hero-grid">
-<div class="hero-copy">
-<h1>iPhone だけで、請求書をその場で PDF に。</h1>
-<p class="lead">見積書・納品書・領収書も、同じ操作で作れます。フリーランスと個人事業主のための請求書アプリです。</p>
+<div class="hero-in">
+<p class="eyebrow">フリーランス・個人事業主の請求書アプリ</p>
+<h1>請求書づくりで、もう迷わない。</h1>
+<p class="lead">作る、送る、入金を確かめる。毎月の請求が、iPhone だけで終わります。見積書・納品書・領収書も、同じ操作です。</p>
 <ul class="facts"><li>アカウント登録なし</li><li>毎月3通まで無料</li><li>インボイス・源泉徴収に対応</li></ul>
 <div class="cta"><a class="btn" href="https://invoice.sakutto-apps.com/">ブラウザで試す</a><span class="soon">このまま1通作れます。iPhone アプリは、App Store で近日公開</span></div>
+<div class="trio">
+<figure><figcaption><b>1. 宛先と金額を入れる</b>消費税と合計は、その場で計算</figcaption><div class="phone"><img src="img/edit.png" width="520" height="1125" alt="請求書を作成する画面。宛先・件名・品目・単価を入れると、下に税込の合計が出る"></div></figure>
+<figure><figcaption><b>2. できあがりを見て、送る</b>メールや LINE に、PDF をそのまま</figcaption><div class="phone"><img src="img/doc.png" width="520" height="1125" alt="できあがった請求書の画面。書類の見た目を確かめて、下の「PDFを送る」を押す"></div></figure>
+<figure><figcaption><b>3. 入金まで、ひと目で分かる</b>入金待ちの合計と、送ったかどうか</figcaption><div class="phone"><img src="img/home-next.png" width="520" height="1125" alt="一覧の画面。入金待ちの合計と、請求書ごとの未入金・入金済・送付済の印が並ぶ"></div></figure>
 </div>
-<div class="phone"><img src="img/doc.png" width="520" height="1125" alt="できあがった請求書の画面。書類の見た目と、下に「PDFを送る」のボタン"></div>
-</div>
-</section>
-
-<section>
-<h2>作って、送って、入金を確かめるまで</h2>
-<div class="steps">
-<div class="step"><div class="n">1</div><h3>宛先と金額を入れる</h3><p class="sub">消費税と合計は、入れたそばから計算されます。</p><div class="phone"><img src="img/edit.png" width="520" height="1125" loading="lazy" alt="請求書を作成する画面。宛先・件名・品目・単価を入れると、下に税込の合計が出る"></div></div>
-<div class="step"><div class="n">2</div><h3>できあがりを見て、送る</h3><p class="sub">メールや LINE に、PDF をそのまま渡せます。</p><div class="phone"><img src="img/doc.png" width="520" height="1125" loading="lazy" alt="できあがった請求書の画面。書類の見た目を確かめて、下の「PDFを送る」を押す"></div></div>
-<div class="step"><div class="n">3</div><h3>入金まで、ひと目で分かる</h3><p class="sub">入金待ちの合計と、送ったかどうかが一覧に出ます。</p><div class="phone"><img src="img/home-next.png" width="520" height="1125" loading="lazy" alt="一覧の画面。請求書ごとに、未入金・入金済・送付済の印が並ぶ"></div></div>
 </div>
 </section>
 
@@ -153,7 +149,7 @@ th,td{padding:12px 8px 12px 0;font-size:14px}
 <tr><th>インボイス・源泉徴収</th><td>○</td><td class="pro">○</td></tr>
 <tr><th>電子印鑑・ロゴ・見出しの色</th><td>—</td><td class="pro">○</td></tr>
 <tr><th>売上レポート</th><td>—</td><td class="pro">○</td></tr>
-<tr><th>値段</th><td><span class="yen">0円</span></td><td class="pro"><span class="yen">月額 480円</span><br>年額 3,800円（7日間の無料お試しつき）<br>買い切り 5,800円</td></tr>
+<tr><th>値段</th><td><span class="yen">0円</span></td><td class="pro"><span class="yen">月額 480円</span><br>年額 3,800円（月額で1年払うより、約34％安い。7日間の無料お試しつき）<br>買い切り 5,800円（払うのは1回だけ。月額の13か月目からは、こちらが安い）</td></tr>
 </tbody>
 </table>
 <p class="sub" style="margin:16px 0 32px">広告は、無料のままでも出ません。Pro は、iPhone のアプリの中で購入できます。</p>
@@ -166,6 +162,11 @@ th,td{padding:12px 8px 12px 0;font-size:14px}
 <h2>ブラウザで試して、iPhone で続ける</h2>
 <p class="sub">ブラウザ版は、登録なしでそのまま使えます。作った書類は、設定の「データのバックアップ」で書き出したファイルから、iPhone のアプリに引き継げます。</p>
 <p><a href="https://invoice.sakutto-apps.com/">ブラウザ版を開く</a></p>
+<ul class="kinds">
+<li><b>無料の作成ツール</b>いますぐ1通だけ作る（<a href="../tools/seikyusho-sakusei/">開く</a>。作った書類は残りません）</li>
+<li><b>ブラウザ版</b>保存して、あとで直す・くり返し使う</li>
+<li><b>iPhone アプリ</b>毎月の仕事に。そのまま送る・お知らせ・バックアップ</li>
+</ul>
 </div>
 <table>
 <thead><tr><th></th><th>ブラウザ版</th><th class="pro">iPhone アプリ</th></tr></thead>
