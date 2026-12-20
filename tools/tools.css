@@ -100,6 +100,11 @@ h2 { font-size: 22px; line-height: 1.5; margin: 64px 0 8px; padding: 24px 0 0; b
 @media print { .gnav { display: none !important; } }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* 作成ツール: 前に使ったことがある人への案内（1回目の人には出さない） */
+.again { display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; margin: 24px 0; padding: 16px 20px; border: 1px solid var(--ink); border-radius: 12px; font-size: 15px; line-height: 1.7; word-break: auto-phrase; }
+.again[hidden] { display: none; }
+.again b { display: block; font-size: 16px; }
+.again button { flex: none; border: 0; background: none; font: inherit; font-size: 14px; color: var(--sub); padding: 4px 0; cursor: pointer; text-decoration: underline; }
 /* 見出しと本文は、文節の切れ目で折り返す（対応するブラウザだけ） */
 h1, h2, h3, p, li, .row b, .row .d, .lead { word-break: auto-phrase; }
 /* トップ: アプリは、画面つきの大きなカード2枚（主役）。ツールと記事は、その下に2列で小さく */
