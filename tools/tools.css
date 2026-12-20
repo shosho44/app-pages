@@ -98,8 +98,6 @@ h2 { font-size: 22px; line-height: 1.5; margin: 64px 0 8px; padding: 24px 0 0; b
 .gnav .home { font-weight: 800; letter-spacing: .04em; }
 .gnav .links { display: flex; flex-wrap: wrap; gap: 6px 24px; }
 @media print { .gnav { display: none !important; } }
-html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 /* 作成ツール: 前に使ったことがある人への案内（1回目の人には出さない） */
 .again { display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; margin: 24px 0; padding: 16px 20px; border: 1px solid var(--ink); border-radius: 12px; font-size: 15px; line-height: 1.7; word-break: auto-phrase; }
 .again[hidden] { display: none; }

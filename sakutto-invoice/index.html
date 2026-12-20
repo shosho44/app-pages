@@ -1,8 +1,7 @@
 <!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>サクッと請求書｜iPhone で請求書を PDF に。登録なし・毎月3通まで無料</title><meta name="description" content="個人事業主・フリーランス向けの請求書アプリ。請求書・見積書・納品書・領収書を、登録なしで iPhone だけで PDF に。インボイス制度と源泉徴収に対応。毎月3通まで無料。"><link rel="canonical" href="https://sakutto-apps.com/sakutto-invoice/"><meta property="og:type" content="website"><meta property="og:title" content="サクッと請求書｜iPhone で請求書を PDF に。登録なし・毎月3通まで無料"><meta property="og:description" content="個人事業主・フリーランス向けの請求書アプリ。請求書・見積書・納品書・領収書を、登録なしで iPhone だけで PDF に。インボイス制度と源泉徴収に対応。毎月3通まで無料。"><meta property="og:url" content="https://sakutto-apps.com/sakutto-invoice/"><meta property="og:locale" content="ja_JP"><meta name="app-name" content="サクッと請求書"><meta name="app-lead" content="フリーランス・個人事業主のための、請求書・見積書・納品書・領収書作成アプリです。インボイス制度と源泉徴収に対応し、アカウント登録なしで使えます。"><style>
 :root{--ink:#111826;--sub:#55606F;--line:#D9DDE3;--navy:#1D4E89}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html{-webkit-text-size-adjust:100%}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:var(--ink);background:#fff;line-height:1.8;font-size:16px;text-wrap:pretty;-webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--navy);text-underline-offset:3px}
@@ -220,5 +219,21 @@ th,td{padding:12px 8px 12px 0;font-size:14px}
 <p><a href="../tools/">無料ツールの一覧</a><a href="../tools/seikyusho-sakusei/">請求書の作成ツール</a><a href="../tools/gensen/">源泉徴収税の計算ツール</a><a href="../tools/invoice-tax/">インボイスの消費税計算</a><a href="../tools/seikyusho-kakikata/">請求書の書き方</a></p>
 </footer>
 </div>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a || e.metaKey || e.ctrlKey) return;
+  var id = a.getAttribute('href').slice(1), el = id && document.getElementById(id);
+  if (!el) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  e.preventDefault();
+  var from = window.scrollY, to = Math.max(0, el.getBoundingClientRect().top + from - 16), t0 = performance.now(), D = 250;
+  (function step(now) {
+    var p = Math.min(1, (now - t0) / D), k = 1 - Math.pow(1 - p, 3);
+    window.scrollTo(0, from + (to - from) * k);
+    if (p < 1) requestAnimationFrame(step); else history.replaceState(null, '', '#' + id);
+  })(t0);
+});
+</script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dd7bdd8833154d5aaa23daaa271454bf"}'></script>
 </body></html>
