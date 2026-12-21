@@ -108,9 +108,31 @@ th,td{padding:12px 8px 12px 0;font-size:14px}
 <section class="hero">
 <div class="hero-in">
 <p class="eyebrow">フリーランス・個人事業主の請求書アプリ</p>
-<h1>請求書づくりで、もう迷わない。</h1>
-<p class="lead">作る、送る、入金を確かめる。毎月の請求が、iPhone だけで終わります。見積書・納品書・領収書も、同じ操作です。</p>
+<h1 id="hero-h">請求書づくりで、もう迷わない。</h1>
+<p class="lead" id="hero-l">作る、送る、入金を確かめる。毎月の請求が、iPhone だけで終わります。見積書・納品書・領収書も、同じ操作です。</p>
 <ul class="facts"><li>アカウント登録なし</li><li>毎月3通まで無料</li><li>インボイス・源泉徴収に対応</li></ul>
+<script>
+(function () {
+  var v = 'a';
+  try {
+    v = window.localStorage.getItem('hero-v');
+    if (v !== 'a' && v !== 'b') { v = Math.random() < 0.5 ? 'a' : 'b'; window.localStorage.setItem('hero-v', v); }
+  } catch (e) { v = 'a'; }
+  if (v === 'b') {
+    document.getElementById('hero-h').textContent = "登録なしで、開いてすぐ請求書。";
+    document.getElementById('hero-l').textContent = "アカウントもログインも要りません。入れたその場で、インボイス対応の請求書・見積書・領収書を PDF にして送れます。";
+  }
+  document.documentElement.setAttribute('data-hero', v);
+  document.addEventListener('DOMContentLoaded', function () {
+    var as = document.querySelectorAll('.cta a');
+    for (var i = 0; i < as.length; i++) {
+      var h = as[i].getAttribute('href') || '';
+      if (h.indexOf('ct=sakutto-invoice') >= 0) as[i].setAttribute('href', h.replace('ct=sakutto-invoice', 'ct=sakutto-invoice-' + v));
+      else if (h.indexOf('https://invoice.sakutto-apps.com/') === 0) as[i].setAttribute('href', h + (h.indexOf('?') < 0 ? '?' : '&') + 'v=' + v);
+    }
+  });
+})();
+</script>
 <div class="cta"><a class="btn" href="https://invoice.sakutto-apps.com/">ブラウザで試す</a><span class="soon">このまま1通作れます。iPhone アプリは、App Store で近日公開</span></div>
 <div class="trio">
 <figure><figcaption><b>1. 宛先と金額を入れる</b>消費税と合計は、その場で計算</figcaption><div class="phone"><img src="img/edit.png" width="520" height="1125" alt="請求書を作成する画面。宛先・件名・品目・単価を入れると、下に税込の合計が出る"></div></figure>
