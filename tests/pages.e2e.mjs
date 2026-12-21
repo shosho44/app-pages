@@ -28,7 +28,7 @@ const base = `http://localhost:${server.address().port}${PREFIX}`;
 const browser = await chromium.launch({ channel: 'chrome' });
 const page = await (await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, locale: 'ja-JP' })).newPage();
 // 訪問数の計測（Cloudflare）は、試験では取りに行かない。試験の訪問を数に入れないためと、localhost からの送信が CORS で断られて、エラーとして出るため（2026-12-21）
-await page.route(/cloudflareinsights\.com/, (r) => r.abort());
+await page.route(/cloudflareinsights\.com/, (r) => r.fulfill({ status: 200, contentType: 'text/javascript', body: '' })); // 中身の無い返事を返す（止めるだけだと、読み込みの失敗がエラーとして出る）
 const errors = [];
 page.on('pageerror', (e) => errors.push(String(e)));
 page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
