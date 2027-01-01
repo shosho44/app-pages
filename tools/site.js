@@ -4,9 +4,9 @@
   // App Store で公開されたら、ここにアプリのURLを入れる（空の間は「近日公開」と表示する）
   var APP_STORE_URL = '';
   var SUPPORT_URL = '/sakutto-invoice/';
-  var NAME = 'サクッと請求書';
+  var NAME = 'ポケット請求書';
   var HEAD = '請求書づくりを、スマホでサクッと。';
-  var BODY = 'iPhoneアプリ「サクッと請求書」なら、このページの計算を自動で行い、インボイス対応の請求書・見積書・領収書をPDFにできます。アカウント登録は不要。毎月3通まで無料です。';
+  var BODY = 'iPhoneアプリ「ポケット請求書」なら、このページの計算を自動で行い、インボイス対応の請求書・見積書・領収書をPDFにできます。アカウント登録は不要。毎月3通まで無料です。';
   // 帳簿まわりのページ（<body data-app="chobo">）では、帳簿のアプリを案内する
   if (document.body.getAttribute('data-app') === 'chobo') {
     APP_STORE_URL = '';
